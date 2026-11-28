@@ -1,0 +1,324 @@
+
+
+/* Route Page Specific Styles */
+.routes-section {
+  background-color: var(--bg-main);
+}
+
+/* Filter Panel */
+.filter-panel {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.filter-field {
+  display: flex;
+  flex: 1 1 250px;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-field label {
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.reset-btn {
+  min-height: 44px;
+}
+
+
+.results-summary {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.route-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.route-number {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  color: var(--primary-text);
+  background-color: var(--primary-light);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.route-area {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+
+.route-destination {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.location-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.location-dot {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+}
+
+.start-dot {
+  background-color: #16a34a;
+}
+
+.end-dot {
+  background-color: var(--primary);
+}
+
+.location-line {
+  width: 2px;
+  height: 16px;
+  margin-inline-start: 4px;
+  background-color: var(--border-color);
+}
+
+.location-item p {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.time-box,
+.assignment-box,
+.capacity-box {
+  padding: 1rem;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.time-box .mini-title {
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.time-box strong {
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+/* Stops Preview */
+.stops-preview {
+  margin-bottom: 1.25rem;
+}
+
+.stops-preview h4 {
+  color: var(--text-main);
+  font-size: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.stops-list {
+  padding-inline-start: 1.4rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.stops-list li {
+  padding-inline-start: 0.2rem;
+  font-size: 0.9rem;
+}
+
+/* Details Button */
+.details-btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Expanded Route Details */
+.route-details {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.route-details h4,
+.route-details h5 {
+  color: var(--text-main);
+  margin-bottom: 0.85rem;
+}
+
+.route-details h5 {
+  margin-top: 1.5rem;
+}
+
+.details-information {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.details-information p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.details-information strong {
+  color: var(--text-main);
+}
+
+/* Bus and Driver Assignment */
+.assignment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.assignment-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.assignment-box strong {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+/* Route Capacity */
+.capacity-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.capacity-numbers strong {
+  display: block;
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.capacity-progress {
+  height: 9px;
+  overflow: hidden;
+  background-color: var(--border-color);
+  border-radius: 999px;
+}
+
+.capacity-progress-fill {
+  height: 100%;
+  background-color: var(--primary);
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+/* Subscription Details */
+.details-subscribe {
+  margin-top: 1.25rem;
+}
+
+.btn-disabled {
+  width: 100%;
+  color: var(--text-subtle);
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.empty-state h3 {
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .routes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel {
+    align-items: stretch;
+  }
+
+  .filter-field {
+    flex-basis: 100%;
+  }
+
+  .time-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .capacity-numbers {
+    grid-template-columns: 1fr;
+  }
+}
