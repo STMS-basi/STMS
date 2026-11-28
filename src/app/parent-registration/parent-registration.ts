@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
@@ -7,10 +8,27 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 import { RegistrationService } from '../services/registration.service';
 import { PreferencesService } from '../services/preferences.service';
 
 import { Header } from '../header/header';
+
+export function nonBlankValidator(minLength: number, requireLetter = false) {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = typeof control.value === 'string' ? control.value.trim() : '';
+    if (!value) {
+      return { required: true };
+    }
+    if (value.length < minLength) {
+      return { minlength: { requiredLength: minLength, actualLength: value.length } };
+    }
+    if (requireLetter && !/\p{L}/u.test(value)) {
+      return { invalidText: true };
+    }
+    return null;
+  };
+}
 
 export function jordanianPhoneValidator(control: AbstractControl): ValidationErrors | null {
   if (!control.value) {
@@ -44,6 +62,7 @@ export class ParentRegistration {
 
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
   private readonly registrationService = inject(RegistrationService);
 
   protected readonly errorMessage = signal<string | null>(null);
@@ -52,14 +71,13 @@ export class ParentRegistration {
 
   protected readonly registerForm = this.fb.group(
     {
-      fullName: ['', [Validators.required, Validators.minLength(3)]],
+      fullName: ['', [nonBlankValidator(3, true)]],
       email: ['', [Validators.required, Validators.email, Validators.pattern(STRICT_EMAIL_PATTERN)]],
       phone: ['', [Validators.required, jordanianPhoneValidator]],
-      address: ['', [Validators.required, Validators.minLength(5)]],
-      password: ['', [Validators.required, Validators.minLength(8)]],
-      confirmPassword: ['', [Validators.required]],
+      address: ['', [nonBlankValidator(5, true)]],
+      password: ['', [nonBlankValidator(8)]],
+      confirmPassword: ['', [nonBlankValidator(1)]],
       canManageChildrenTransport: [true],
-      initialChildName: [''],
     },
     {
       validators: [passwordMatchValidator],
@@ -92,25 +110,48 @@ export class ParentRegistration {
     this.isSubmitting.set(true);
 
     const formValues = this.registerForm.getRawValue();
-    const result = this.registrationService.registerParent({
-      fullName: formValues.fullName,
-      email: formValues.email,
-      phone: formValues.phone,
-      address: formValues.address,
-      password: formValues.password,
-      canManageChildrenTransport: formValues.canManageChildrenTransport,
-      initialChildName: formValues.initialChildName,
-    });
+    const fullName = formValues.fullName.trim();
+    const email = formValues.email.trim();
+    const phone = formValues.phone.trim();
+    const address = formValues.address.trim();
 
-    if (!result.success) {
-      this.errorMessage.set(this.t().regDuplicateEmailError);
-      this.isSubmitting.set(false);
-      return;
-    }
+    this.authService
+      .register({
+        fullName,
+        email,
+        phone,
+        address,
+        password: formValues.password,
+      })
+      .subscribe({
+        next: () => {
+          this.registrationService.registerParent({
+            fullName,
+            email,
+            phone,
+            address,
+            password: formValues.password,
+            canManageChildrenTransport: formValues.canManageChildrenTransport,
+          });
 
-    this.successMessage.set(this.t().regSuccess);
-    setTimeout(() => {
-      void this.router.navigate(['/login']);
-    }, 1200);
+          this.isSubmitting.set(false);
+          this.successMessage.set(this.t().regSuccess);
+          setTimeout(() => {
+            void this.router.navigate(['/login']);
+          }, 1200);
+        },
+        error: (err: HttpErrorResponse) => {
+          this.isSubmitting.set(false);
+          if (err.status === 409) {
+            this.errorMessage.set(this.t().regDuplicateEmailError);
+          } else if (err.status === 0) {
+            this.errorMessage.set(this.t().serverConnectionError);
+          } else if (err.error && typeof err.error === 'object' && 'message' in err.error) {
+            this.errorMessage.set(String(err.error.message));
+          } else {
+            this.errorMessage.set(this.t().regGenericError);
+          }
+        },
+      });
   }
 }
