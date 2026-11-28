@@ -51,6 +51,15 @@ export class AuthService {
   public readonly token = computed(() => this.sessionSignal()?.token ?? null);
 
   private loadStoredSession(): UserSession | null {
+    // Remove obsolete registration records containing plaintext passwords.
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        localStorage.removeItem('stms_registered_parents');
+      }
+    } catch {
+      // Storage may be unavailable.
+    }
+
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         const stored = localStorage.getItem(AUTH_STORAGE_KEY);

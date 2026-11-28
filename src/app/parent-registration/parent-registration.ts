@@ -9,7 +9,6 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
-import { RegistrationService } from '../services/registration.service';
 import { PreferencesService } from '../services/preferences.service';
 
 import { Header } from '../header/header';
@@ -63,7 +62,6 @@ export class ParentRegistration {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
-  private readonly registrationService = inject(RegistrationService);
 
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly successMessage = signal<string | null>(null);
@@ -125,15 +123,6 @@ export class ParentRegistration {
       })
       .subscribe({
         next: () => {
-          this.registrationService.registerParent({
-            fullName,
-            email,
-            phone,
-            address,
-            password: formValues.password,
-            canManageChildrenTransport: formValues.canManageChildrenTransport,
-          });
-
           this.isSubmitting.set(false);
           this.successMessage.set(this.t().regSuccess);
           setTimeout(() => {

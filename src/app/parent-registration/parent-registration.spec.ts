@@ -3,10 +3,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { ParentRegistration } from './parent-registration';
-import { RegistrationService } from '../services/registration.service';
 
 describe('ParentRegistration', () => {
-  let registrationService: RegistrationService;
   let httpMock: HttpTestingController;
 
   beforeEach(async () => {
@@ -17,17 +15,29 @@ describe('ParentRegistration', () => {
         provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
-        RegistrationService,
       ],
     }).compileComponents();
 
-    registrationService = TestBed.inject(RegistrationService);
     httpMock = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => {
     httpMock.verify();
     localStorage.clear();
+  });
+
+  it('should remove legacy registration storage without clearing unrelated data', () => {
+    localStorage.setItem(
+      'stms_registered_parents',
+      JSON.stringify([{ password: 'legacy-test-only' }])
+    );
+
+    localStorage.setItem('basi_test_unrelated', 'keep');
+
+    TestBed.createComponent(ParentRegistration);
+
+    expect(localStorage.getItem('stms_registered_parents')).toBeNull();
+    expect(localStorage.getItem('basi_test_unrelated')).toBe('keep');
   });
 
   it('should create the component', () => {
@@ -238,6 +248,6 @@ describe('ParentRegistration', () => {
 
     expect(component['errorMessage']()).toBeNull();
     expect(component['successMessage']()).toBeTruthy();
-    expect(registrationService.isEmailRegistered('test@example.com')).toBe(true);
+    expect(localStorage.getItem('stms_registered_parents')).toBeNull();
   });
 });
