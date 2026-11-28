@@ -44,6 +44,74 @@ describe('TransportationSubscription', () => {
     localStorage.clear();
   });
 
+  function setupEligibleSubscription(studentName: string) {
+    authService.setSession({
+      token: 'jwt-subscription-test',
+      role: 'Parent',
+      fullName: 'Test Parent',
+      email: 'subscription-test@example.com',
+    });
+
+    const fixture = TestBed.createComponent(TransportationSubscription);
+    fixture.detectChanges();
+    const component = fixture.componentInstance;
+
+    httpTesting.expectOne('/api/subscriptions/registration-info').flush({
+      registrationOpen: true,
+      semesterName: 'First Semester 2026/2027',
+      startDate: '2026-09-01T00:00:00',
+      endDate: '2026-12-31T00:00:00',
+    });
+
+    httpTesting.expectOne('/api/routes').flush([{
+      routeId: 1,
+      routeNumber: 'R1',
+      name: 'Eligible Test Route',
+      startPoint: 'A',
+      destination: 'School',
+      serviceArea: 'West Amman',
+      capacity: 30,
+      remainingSeats: 12,
+      isActive: true,
+      busId: 1,
+      driverId: 2,
+      stops: [],
+    }]);
+
+    httpTesting.expectOne('/api/students').flush([{
+      studentId: 501,
+      fullName: studentName,
+      grade: 'Grade 5',
+      className: '5B',
+    }]);
+
+    fixture.detectChanges();
+
+    component['subForm'].patchValue({
+      studentId: 501,
+      routeId: 1,
+    });
+
+    httpTesting.expectOne('/api/stops/route/1').flush([{
+      stopId: 101,
+      name: 'Test Stop',
+      stopOrder: 1,
+      pickupTime: '06:45',
+      dropoffTime: '14:45',
+    }]);
+
+    component['subForm'].patchValue({ stopId: 101 });
+    fixture.detectChanges();
+
+    expect(component.eligibleRoutes().map((route) => route.routeId))
+      .toEqual([1]);
+
+    expect(component.selectedStudent()?.studentId).toBe(501);
+    expect(component.selectedStop()?.stopId).toBe(101);
+
+    return { fixture, component };
+  }
+
   it('should create the TransportationSubscription component', () => {
     const fixture = TestBed.createComponent(TransportationSubscription);
     fixture.detectChanges();
@@ -106,32 +174,81 @@ describe('TransportationSubscription', () => {
   });
 
   it('should create subscription and navigate to confirmation upon valid submit', () => {
-    const fixture = TestBed.createComponent(TransportationSubscription);
-    fixture.detectChanges();
-    const component = fixture.componentInstance;
-    const navigateSpy = vi.spyOn(router, 'navigate');
+    const { component } = setupEligibleSubscription('Sara Student');
 
-    studentService.addStudent({
-      fullName: 'Sara Student',
-      grade: 'Grade 5',
-      className: '5B',
-    }).subscribe();
+    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
-    const student = studentService.students().find((s) => s.fullName === 'Sara Student')!;
-
-    component['subForm'].setValue({
-      studentId: student.studentId,
+    const expectedBody = {
+      studentId: 501,
       routeId: 1,
       stopId: 101,
       transportType: 'RoundTrip',
-    });
+      tripDirection: 'Both',
+    };
 
     component['onSubmit']();
 
+    const rejected = httpTesting.expectOne('/api/subscriptions');
+
+    expect(rejected.request.method).toBe('POST');
+    expect(rejected.request.body).toEqual(expectedBody);
+
+    expect(subscriptionService.subscriptions()).toHaveLength(0);
+    expect(navigateSpy).not.toHaveBeenCalled();
+
+    rejected.flush(
+      { message: 'Conflict' },
+      { status: 409, statusText: 'Conflict' }
+    );
+
+    expect(component['errorMessage']()).toBeTruthy();
+    expect(component['isSubmitting']()).toBe(false);
+    expect(subscriptionService.subscriptions()).toHaveLength(0);
+    expect(navigateSpy).not.toHaveBeenCalled();
+
+    component['onSubmit']();
+
+    const accepted = httpTesting.expectOne('/api/subscriptions');
+
+    expect(accepted.request.method).toBe('POST');
+    expect(accepted.request.body).toEqual(expectedBody);
+    expect(subscriptionService.subscriptions()).toHaveLength(0);
+    expect(navigateSpy).not.toHaveBeenCalled();
+
+    accepted.flush({
+      subscriptionId: 900,
+      referenceNumber: 'SUB-TEST-900',
+      transportType: 'RoundTrip',
+      tripDirection: 'Both',
+      fee: 300,
+      status: 'Pending',
+      startDate: '2026-09-01',
+      endDate: '2026-12-31',
+    }, {
+      status: 201,
+      statusText: 'Created',
+    });
+
     expect(component['errorMessage']()).toBeNull();
-    expect(subscriptionService.subscriptions().length).toBe(1);
-    expect(subscriptionService.subscriptions()[0].studentName).toBe('Sara Student');
-    expect(navigateSpy).toHaveBeenCalled();
+
+    expect(subscriptionService.subscriptions()).toHaveLength(1);
+
+    expect(subscriptionService.subscriptions()[0]).toMatchObject({
+      subscriptionId: 900,
+      referenceNumber: 'SUB-TEST-900',
+      studentName: 'Sara Student',
+      fee: 300,
+      status: 'Pending',
+    });
+
+    expect(navigateSpy).toHaveBeenCalledTimes(1);
+
+    expect(navigateSpy).toHaveBeenCalledWith([
+      '/subscription-confirmation',
+      'SUB-TEST-900',
+    ]);
+
+    httpTesting.verify();
   });
 
   it('should map registrationInfo from backend response and format dates correctly', () => {
@@ -367,74 +484,111 @@ describe('TransportationSubscription', () => {
   });
 
   it('should require and submit OneWay direction choice (Morning Pickup Only or Afternoon Drop-off Only)', () => {
-    const fixture = TestBed.createComponent(TransportationSubscription);
-    fixture.detectChanges();
-    const component = fixture.componentInstance;
+    const { fixture, component } = setupEligibleSubscription('Omar Student');
 
-    studentService.addStudent({
-      fullName: 'Omar Student',
-      grade: 'Grade 4',
-      className: '4A',
-    }).subscribe();
-    const student = studentService.students().find((s) => s.fullName === 'Omar Student')!;
+    expect(
+      fixture.nativeElement.querySelector('.direction-selector')
+    ).toBeNull();
 
-    component['subForm'].patchValue({
-      studentId: student.studentId,
-      routeId: 1,
-      stopId: 101,
-    });
-    fixture.detectChanges();
-
-    // RoundTrip should NOT render direction selector
-    expect(fixture.nativeElement.querySelector('.direction-selector')).toBeNull();
-
-    // Switching to OneWay renders Morning Pickup Only and Afternoon Drop-off Only options
     component.selectTransportType('OneWay');
     fixture.detectChanges();
 
-    const directionEl = fixture.nativeElement.querySelector('.direction-selector') as HTMLElement;
-    expect(directionEl).toBeTruthy();
-    expect(directionEl.textContent).toContain('Morning Pickup Only');
-    expect(directionEl.textContent).toContain('Afternoon Drop-off Only');
+    const directionEl = fixture.nativeElement.querySelector(
+      '.direction-selector'
+    ) as HTMLElement;
 
-    // Submitting OneWay without selecting a direction must block submission and show validation error
+    expect(directionEl).toBeTruthy();
+
+    expect(directionEl.textContent)
+      .toContain('Morning Pickup Only');
+
+    expect(directionEl.textContent)
+      .toContain('Afternoon Drop-off Only');
+
     component['onSubmit']();
     fixture.detectChanges();
-    expect(component['isDirectionInvalid']()).toBe(true);
-    expect(subscriptionService.subscriptions().length).toBe(0);
 
-    // Selecting Afternoon Drop-off Only enables submission and persists direction
+    expect(component['isDirectionInvalid']()).toBe(true);
+    expect(subscriptionService.subscriptions()).toHaveLength(0);
+
+    httpTesting.expectNone({
+      method: 'POST',
+      url: '/api/subscriptions',
+    });
+
     component.selectOneWayDirection('Afternoon');
     fixture.detectChanges();
-    expect(component['isDirectionInvalid']()).toBe(false);
-    expect(fixture.nativeElement.querySelector('.summary-card')?.textContent).toContain('Afternoon Drop-off Only');
 
-    // Verify Arabic labels render properly
+    expect(component['isDirectionInvalid']()).toBe(false);
+
+    expect(
+      fixture.nativeElement.querySelector('.summary-card')?.textContent
+    ).toContain('Afternoon Drop-off Only');
+
     prefsService.setLanguage('ar');
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.direction-selector')?.textContent).toContain('الاصطحاب الصباحي فقط');
-    expect(fixture.nativeElement.querySelector('.direction-selector')?.textContent).toContain('التوصيل بعد الظهر فقط');
+
+    expect(
+      fixture.nativeElement.querySelector('.direction-selector')?.textContent
+    ).toContain('الاصطحاب الصباحي فقط');
+
+    expect(
+      fixture.nativeElement.querySelector('.direction-selector')?.textContent
+    ).toContain('التوصيل بعد الظهر فقط');
 
     prefsService.setLanguage('en');
     fixture.detectChanges();
 
     const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
     component['onSubmit']();
-    expect(subscriptionService.subscriptions().length).toBe(1);
-    expect(subscriptionService.subscriptions()[0].transportType).toBe('OneWay');
-    expect(subscriptionService.subscriptions()[0].direction).toBe('Afternoon');
-    expect(navigateSpy).toHaveBeenCalled();
 
     const postReq = httpTesting.expectOne('/api/subscriptions');
+
+    expect(postReq.request.method).toBe('POST');
+
     expect(postReq.request.body).toEqual({
-      studentId: student.studentId,
+      studentId: 501,
       routeId: 1,
       stopId: 101,
       transportType: 'OneWay',
-      direction: 'Afternoon',
-      oneWayDirection: 'Afternoon',
+      tripDirection: 'AfternoonDropoff',
     });
-    postReq.flush({ subscriptionId: 901, referenceNumber: 'SUB 2026 901' });
+
+    expect(subscriptionService.subscriptions()).toHaveLength(0);
+    expect(navigateSpy).not.toHaveBeenCalled();
+
+    postReq.flush({
+      subscriptionId: 901,
+      referenceNumber: 'SUB-TEST-901',
+      transportType: 'OneWay',
+      tripDirection: 'AfternoonDropoff',
+      status: 'Pending',
+      fee: 150,
+    }, {
+      status: 201,
+      statusText: 'Created',
+    });
+
+    expect(component['errorMessage']()).toBeNull();
+
+    expect(subscriptionService.subscriptions()).toHaveLength(1);
+
+    expect(subscriptionService.subscriptions()[0]).toMatchObject({
+      subscriptionId: 901,
+      transportType: 'OneWay',
+      direction: 'Afternoon',
+      fee: 150,
+    });
+
+    expect(navigateSpy).toHaveBeenCalledTimes(1);
+
+    expect(navigateSpy).toHaveBeenCalledWith([
+      '/subscription-confirmation',
+      'SUB-TEST-901',
+    ]);
+
+    httpTesting.verify();
   });
 
   it('should disable stops without scheduled times and block submission with clear notices', () => {
@@ -501,12 +655,35 @@ describe('TransportationSubscription', () => {
     expect(uniOption.textContent).toContain('المواعيد غير محددة');
     expect(fixture.nativeElement.textContent).toContain('غير متاحة للاختيار لحين تسجيل مواعيد الصعود والنزول');
 
-    // Defensive check: if an unscheduled stop were ever programmatically selected, block submission
+    // Invalid stops must be cleared immediately.
     component['subForm'].patchValue({ stopId: 201 });
     fixture.detectChanges();
-    expect(component.selectedStopMissingSchedule()).toBe(true);
+
+    expect(component['subForm'].getRawValue().stopId).toBe(0);
+    expect(component['selectedStopId']()).toBe(0);
+    expect(component.selectedStop()).toBeUndefined();
+    expect(component.selectedStopMissingSchedule()).toBe(false);
+    expect(component.isSubmitDisabled()).toBe(true);
+
     component['onSubmit']();
-    expect(component['errorMessage']()).toContain('لا تحتوي على مواعيد صعود أو نزول محددة');
-    expect(subscriptionService.subscriptions().length).toBe(0);
+
+    expect(component['errorMessage']())
+      .toBe(component['t']().regGenericError);
+
+    expect(subscriptionService.subscriptions()).toHaveLength(0);
+
+    httpTesting.expectNone({
+      method: 'POST',
+      url: '/api/subscriptions',
+    });
+
+    // A valid stop can be selected again.
+    component['subForm'].patchValue({ stopId: 202 });
+    fixture.detectChanges();
+
+    expect(component.selectedStop()?.stopId).toBe(202);
+    expect(component.isSubmitDisabled()).toBe(false);
+
+    httpTesting.verify();
   });
 });

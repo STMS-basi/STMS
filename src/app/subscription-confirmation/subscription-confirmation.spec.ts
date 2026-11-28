@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { SubscriptionConfirmation } from './subscription-confirmation';
@@ -43,6 +43,8 @@ describe('SubscriptionConfirmation', () => {
   });
 
   it('should display subscription details when reference matches', () => {
+    const httpTesting = TestBed.inject(HttpTestingController);
+
     subscriptionService.createSubscription({
       studentId: 1,
       studentName: 'Zaid Student',
@@ -56,17 +58,49 @@ describe('SubscriptionConfirmation', () => {
       dropoffTime: '2:45 PM',
       transportType: 'RoundTrip',
       fee: 300,
+    }).subscribe();
+
+    const request = httpTesting.expectOne('/api/subscriptions');
+
+    expect(request.request.method).toBe('POST');
+
+    expect(request.request.body).toEqual({
+      studentId: 1,
+      routeId: 1,
+      stopId: 101,
+      transportType: 'RoundTrip',
+      tripDirection: 'Both',
     });
 
-    const created = subscriptionService.subscriptions()[0];
+    expect(subscriptionService.subscriptions()).toHaveLength(0);
+
+    request.flush({
+      subscriptionId: 12345,
+      referenceNumber: 'SUB 2026 12345',
+      tripDirection: 'Both',
+      fee: 300,
+      status: 'Pending',
+    }, {
+      status: 201,
+      statusText: 'Created',
+    });
+
+    expect(subscriptionService.subscriptions()).toHaveLength(1);
+
     const fixture = TestBed.createComponent(SubscriptionConfirmation);
     const component = fixture.componentInstance;
-    component['refParam'].set(created.referenceNumber);
 
-    expect(component.subscription()).toBeDefined();
+    component.ngOnInit();
+
+    expect(component.subscription()?.referenceNumber)
+      .toBe('SUB 2026 12345');
+
+    expect(component.subscription()?.subscriptionId).toBe(12345);
     expect(component.subscription()?.studentName).toBe('Zaid Student');
     expect(component.subscription()?.fee).toBe(300);
     expect(component.subscription()?.status).toBe('Pending');
+
+    httpTesting.verify();
   });
 
   it('should trigger window.print when printReceipt is called', () => {
