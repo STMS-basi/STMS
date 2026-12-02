@@ -6,7 +6,6 @@
       <div class="section-container">
         <!-- Header -->
         <div class="section-header">
-          <span class="section-badge">{{ t().navStudents }}</span>
           <h1 id="student-page-title" class="section-title">{{ t().studentRegTitle }}</h1>
           <p class="section-subtitle">{{ t().studentRegSubtitle }}</p>
         </div>
@@ -141,7 +140,7 @@
             </form>
           </div>
 
-          <!-- Students List Section -->
+          <!-- Students List Section (Clean hairline list, not stacked cards) -->
           <div class="students-list-panel">
             <div class="panel-header">
               <h2 class="panel-title">{{ t().registeredStudentsHeader }}</h2>
@@ -149,17 +148,17 @@
             </div>
 
             @if (students().length === 0) {
-              <div class="empty-students-card card">
+              <div class="empty-students-box">
                 <p class="empty-text">{{ t().noStudentsNotice }}</p>
               </div>
             } @else {
-              <div class="students-cards-stack">
+              <div class="students-list-box">
                 @for (student of students(); track student.studentId) {
-                  <article class="card student-card">
+                  <article class="student-row student-card">
                     <div class="student-card-top">
                       <div>
                         <h3 class="student-name">{{ student.fullName }}</h3>
-                        <p class="student-meta">{{ student.grade }} &bull; {{ student.className }}</p>
+                        <p class="student-meta">{{ student.grade }}, {{ student.className }}</p>
                       </div>
                       <div class="student-actions">
                         <button
@@ -187,11 +186,11 @@
                       </p>
                     }
 
-                    <div class="student-card-footer">
+                    <div class="student-row-footer">
                       <a
                         [routerLink]="['/subscription']"
                         [queryParams]="{ studentId: student.studentId }"
-                        class="btn btn-primary btn-sm full-width"
+                        class="btn btn-secondary btn-sm"
                       >
                         {{ t().proceedToSubBtn }}
                       </a>
@@ -218,4 +217,3 @@
     </div>
   </footer>
 </div>
-

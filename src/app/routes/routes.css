@@ -1,5 +1,3 @@
-
-
 /* Route Page Specific Styles */
 .routes-section {
   background-color: var(--bg-main);
@@ -11,44 +9,41 @@
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  background-color: var(--bg-card);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  background-color: var(--bg-alt);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .filter-field {
   display: flex;
   flex: 1 1 250px;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .filter-field label {
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
 }
 
 .reset-btn {
-  min-height: 44px;
+  min-height: 42px;
 }
-
 
 .results-summary {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-bottom: 1.25rem;
 }
 
-
 .routes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 1.5rem;
 }
-
 
 .route-card {
   display: flex;
@@ -61,50 +56,50 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .route-number {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.75rem;
-  color: var(--primary-text);
-  background-color: var(--primary-light);
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 
 .route-area {
   color: var(--text-muted);
-  font-size: 0.9rem;
-  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
 }
-
 
 .route-destination {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1rem;
-  margin-bottom: 1.25rem;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
   background-color: var(--bg-alt);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .location-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .location-dot {
-  width: 11px;
-  height: 11px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
-  margin-top: 0.35rem;
-  border-radius: 50%;
+  margin-top: 0.4rem;
+  border-radius: 2px;
 }
 
 .start-dot {
@@ -117,108 +112,104 @@
 
 .location-line {
   width: 2px;
-  height: 16px;
-  margin-inline-start: 4px;
+  height: 14px;
+  margin-inline-start: 3.5px;
   background-color: var(--border-color);
 }
 
 .location-item p {
   color: var(--text-main);
   font-weight: 600;
+  font-size: 0.92rem;
 }
-
 
 .time-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .time-box,
 .assignment-box,
 .capacity-box {
-  padding: 1rem;
+  padding: 0.85rem 1rem;
   background-color: var(--bg-alt);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 .time-box .mini-title {
   color: var(--text-subtle);
-  font-size: 0.75rem;
-  margin-bottom: 0.35rem;
+  font-size: 0.76rem;
+  margin-bottom: 0.25rem;
 }
 
 .time-box strong {
   color: var(--text-main);
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
-/* Stops Preview */
 .stops-preview {
   margin-bottom: 1.25rem;
 }
 
 .stops-preview h4 {
   color: var(--text-main);
-  font-size: 1rem;
-  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.55rem;
 }
 
 .stops-list {
-  padding-inline-start: 1.4rem;
+  padding-inline-start: 1.35rem;
   color: var(--text-muted);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .stops-list li {
   padding-inline-start: 0.2rem;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-/* Details Button */
 .details-btn {
   width: 100%;
   margin-top: auto;
 }
 
-/* Expanded Route Details */
 .route-details {
-  margin-top: 1.25rem;
-  padding: 1.25rem;
+  margin-top: 1.15rem;
+  padding: 1.15rem;
   background-color: var(--bg-alt);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .route-details h4,
 .route-details h5 {
   color: var(--text-main);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .route-details h5 {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .details-information {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .details-information p {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .details-information strong {
   color: var(--text-main);
 }
 
-/* Bus and Driver Assignment */
 .assignment-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -228,20 +219,19 @@
 .assignment-box {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .assignment-box strong {
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-/* Route Capacity */
 .capacity-numbers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .capacity-numbers strong {
@@ -251,22 +241,21 @@
 }
 
 .capacity-progress {
-  height: 9px;
+  height: 8px;
   overflow: hidden;
   background-color: var(--border-color);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .capacity-progress-fill {
   height: 100%;
   background-color: var(--primary);
   border-radius: inherit;
-  transition: width 0.25s ease;
+  transition: width 0.2s ease;
 }
 
-/* Subscription Details */
 .details-subscribe {
-  margin-top: 1.25rem;
+  margin-top: 1.15rem;
 }
 
 .btn-disabled {
@@ -278,13 +267,13 @@
   opacity: 0.8;
 }
 
-/* Empty State */
 .empty-state {
-  padding: 3rem 1.5rem;
-  text-align: center;
+  padding: 2rem;
+  text-align: start;
+  max-width: 580px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .empty-state h3 {
@@ -294,11 +283,14 @@
 
 .empty-state p {
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
 }
 
 @media (max-width: 768px) {
-  .routes-grid {
+  .routes-grid,
+  .time-grid,
+  .assignment-grid,
+  .capacity-numbers {
     grid-template-columns: 1fr;
   }
 
@@ -308,17 +300,5 @@
 
   .filter-field {
     flex-basis: 100%;
-  }
-
-  .time-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .assignment-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .capacity-numbers {
-    grid-template-columns: 1fr;
   }
 }

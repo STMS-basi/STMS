@@ -1,86 +1,94 @@
-<div class="login-layout">
+<div class="auth-layout">
   <app-header [variant]="'minimal'" />
 
-  <main class="login-main">
-    <div class="login-card card">
-      <div class="card-header">
-        <h1 class="card-title">{{ t().loginTitle }}</h1>
-        <p class="card-description">
-          {{ t().loginSubtitle }}
-        </p>
+  <main class="auth-main">
+    <div class="auth-split">
+      <div class="auth-aside">
+        <h2>{{ t().officeName }}</h2>
+        <p>{{ t().loginSubtitle }}</p>
+        <ul class="auth-aside-list">
+          <li>{{ t().studentRegSubtitle }}</li>
+          <li>{{ t().subPageSubtitle }}</li>
+          <li>{{ t().officeHoursVal }}</li>
+        </ul>
       </div>
 
-      @if (errorMessage()) {
-        <div class="alert alert-error" role="alert">
-          {{ errorMessage() }}
-        </div>
-      }
-
-      @if (successMessage()) {
-        <div class="alert alert-success" role="status">
-          {{ successMessage() }}
-        </div>
-      }
-
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate class="form-container">
-        <!-- Email -->
-        <div class="form-group">
-          <label for="email" class="form-label">{{ t().loginEmailLabel }}</label>
-          <input
-            id="email"
-            type="email"
-            formControlName="email"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('email')"
-            [placeholder]="t().loginEmailPlaceholder"
-            autocomplete="email"
-          />
-          @if (isFieldInvalid('email')) {
-            <p class="field-error">{{ t().loginEmailError }}</p>
-          }
+      <div class="auth-panel">
+        <div class="card-header">
+          <h1 class="card-title">{{ t().loginTitle }}</h1>
         </div>
 
-        <!-- Password -->
-        <div class="form-group">
-          <label for="password" class="form-label">{{ t().loginPasswordLabel }}</label>
-          <input
-            id="password"
-            type="password"
-            formControlName="password"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('password')"
-            [placeholder]="t().loginPasswordPlaceholder"
-            autocomplete="current-password"
-          />
-          @if (isFieldInvalid('password')) {
-            <p class="field-error">{{ t().loginPasswordError }}</p>
-          }
-        </div>
+        @if (errorMessage()) {
+          <div class="alert alert-error" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
 
-        <!-- Submit Button -->
-        <div class="form-actions">
-          <button
-            type="submit"
-            class="btn btn-primary full-width btn-lg"
-            [disabled]="isSubmitting()"
-          >
-            @if (isSubmitting()) {
-              <span>{{ t().loginSubmittingBtn }}</span>
-            } @else {
-              <span>{{ t().loginSubmitBtn }}</span>
+        @if (successMessage()) {
+          <div class="alert alert-success" role="status">
+            {{ successMessage() }}
+          </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate class="form-container">
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email" class="form-label">{{ t().loginEmailLabel }}</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('email')"
+              [placeholder]="t().loginEmailPlaceholder"
+              autocomplete="email"
+            />
+            @if (isFieldInvalid('email')) {
+              <p class="field-error">{{ t().loginEmailError }}</p>
             }
-          </button>
-        </div>
-      </form>
+          </div>
 
-      <!-- Registration Link -->
-      <div class="card-footer">
-        <p class="register-prompt">
-          {{ t().loginNoAccountPrompt }}
-          <a routerLink="/register" class="register-link">{{ t().loginRegisterLink }}</a>
-        </p>
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password" class="form-label">{{ t().loginPasswordLabel }}</label>
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('password')"
+              [placeholder]="t().loginPasswordPlaceholder"
+              autocomplete="current-password"
+            />
+            @if (isFieldInvalid('password')) {
+              <p class="field-error">{{ t().loginPasswordError }}</p>
+            }
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn btn-primary full-width btn-lg"
+              [disabled]="isSubmitting()"
+            >
+              @if (isSubmitting()) {
+                <span>{{ t().loginSubmittingBtn }}</span>
+              } @else {
+                <span>{{ t().loginSubmitBtn }}</span>
+              }
+            </button>
+          </div>
+        </form>
+
+        <!-- Registration Link -->
+        <div class="card-footer">
+          <p class="register-prompt">
+            {{ t().loginNoAccountPrompt }}
+            <a routerLink="/register" class="register-link">{{ t().loginRegisterLink }}</a>
+          </p>
+        </div>
       </div>
     </div>
   </main>
 </div>
-

@@ -1,164 +1,120 @@
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
 
-.page-container {
+.plan-panel {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  background-color: var(--bg-main);
-  color: var(--text-main);
 }
 
-.hero-title {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
-
-.hero-container {
-  max-width: 840px;
-  margin: 0 auto;
-}
-
-.hero-title {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.2;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-.hero-description {
-  font-size: 1.1rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 2rem;
-  max-width: 700px;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.hero-actions {
+.plan-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.cards-grid,
-.info-grid {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.cards-grid {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-.info-grid {
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-}
-
-/* Service Cards */
-.service-card {
-  display: flex;
-  flex-direction: column;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .service-icon-wrapper {
-  height: 60px;
+  height: 44px;
   display: flex;
   align-items: center;
-  margin-bottom: 1rem;
 }
 
 .service-icon-img {
-  max-height: 56px;
+  max-height: 44px;
   width: auto;
   object-fit: contain;
+}
+
+.fee-summary {
+  text-align: end;
+}
+
+.fee-amount {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.fee-unit {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
 }
 
 .card-title {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .card-text {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
+  margin-bottom: 1rem;
 }
 
-/* Fee Box */
-.fee-box {
+.plan-meta {
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.meta-heading {
+  font-size: 0.84rem;
+  color: var(--text-main);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.area-list {
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 1rem 0;
-  padding: 0.75rem 1rem;
-  background-color: var(--primary-light);
-  border: 1px solid var(--border-cta);
-  border-radius: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-.fee-amount {
-  font-size: 1.75rem;
-  font-weight: 800;
+.area-chip {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.22rem 0.6rem;
+  border-radius: 4px;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border-color);
   color: var(--text-main);
 }
 
-.fee-unit {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-/* Mini Titles */
-.mini-title {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-subtle);
-  font-weight: 600;
-  margin: 1rem 0 0.5rem;
-}
-
-/* Service Areas */
-.pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-/* Subscription Conditions */
 .points-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 0;
-  margin: 0;
+  gap: 0.5rem;
 }
 
 .point-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.925rem;
+  position: relative;
+  padding-inline-start: 0.95rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
+  line-height: 1.5;
 }
 
-.point-bullet {
-  color: var(--primary);
-  font-weight: 700;
-  flex-shrink: 0;
+.point-item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 2px;
+  background-color: var(--text-subtle);
 }
 
-/* Card Actions */
 .card-actions {
   display: flex;
   flex-wrap: wrap;
@@ -167,61 +123,44 @@
   padding-top: 1.5rem;
 }
 
-/* Conditions Section */
+/* Open Rules Grid (replaces 4-point boxed cards) */
 .info-section {
   background-color: var(--bg-alt);
+  border-top: 1px solid var(--border-color);
 }
 
-/* Footer */
-.footer {
-  background-color: var(--dark);
-  color: #94a3b8;
-  padding: 2.5rem 1.5rem 2rem;
-  margin-top: auto;
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
 }
 
-.footer-container {
-  max-width: 1140px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.rule-item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-strong);
 }
 
-.footer-title {
+.rule-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
 }
 
-.footer-desc {
-  font-size: 0.875rem;
-  color: #94a3b8;
+.rule-text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 60ch;
 }
 
-.footer-bottom {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-color);
-  font-size: 0.8rem;
-  color: #94a3b8;
-  text-align: center;
-}
-
-/* Tablet and Mobile */
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 1.75rem;
-  }
-
-  .cards-grid {
+  .plans-grid,
+  .rules-grid {
     grid-template-columns: 1fr;
   }
 
   .card-actions .btn {
     flex: 1 1 100%;
-  }
-
-  .section {
-    padding: 3rem 1.25rem;
   }
 }

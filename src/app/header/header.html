@@ -13,32 +13,32 @@
 
     @if (variant() === 'full') {
       <nav class="nav-menu" aria-label="Main Navigation">
-        <a routerLink="/transport" class="nav-link">
+        <a routerLink="/transport" routerLinkActive="nav-link-active" class="nav-link">
           {{ t().navServices }}
         </a>
 
-        <a routerLink="/routes" class="nav-link">
+        <a routerLink="/routes" routerLinkActive="nav-link-active" class="nav-link">
           {{ t().navRoutesSafety }}
         </a>
 
-        <a routerLink="/students" class="nav-link">
+        <a routerLink="/students" routerLinkActive="nav-link-active" class="nav-link">
           {{ t().navStudents }}
         </a>
 
-        <a routerLink="/subscription" class="nav-link">
+        <a routerLink="/subscription" routerLinkActive="nav-link-active" class="nav-link">
           {{ t().navSubscription }}
         </a>
 
-        <a routerLink="/my-transportation" class="nav-link">
+        <a routerLink="/my-transportation" routerLinkActive="nav-link-active" class="nav-link">
           {{ prefs.lang() === 'ar' ? 'تفاصيل النقل' : 'My Transportation' }}
         </a>
 
-        <a routerLink="/payment-status" class="nav-link">
+        <a routerLink="/payment-status" routerLinkActive="nav-link-active" class="nav-link">
           {{ prefs.lang() === 'ar' ? 'حالة الدفع' : 'Payment Status' }}
         </a>
 
         @if (isAdmin()) {
-          <a routerLink="/admin-dashboard" class="nav-link nav-link-admin">
+          <a routerLink="/admin-dashboard" routerLinkActive="nav-link-active" class="nav-link nav-link-admin">
             {{ prefs.lang() === 'ar' ? 'لوحة التحكم' : 'Admin Dashboard' }}
           </a>
         }
@@ -63,7 +63,16 @@
             [attr.aria-label]="prefs.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
             [title]="prefs.isDark() ? 'Light Mode' : 'Dark Mode'"
           >
-            {{ prefs.isDark() ? '☀️' : '🌙' }}
+            @if (prefs.isDark()) {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            } @else {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            }
           </button>
         </div>
 
@@ -116,7 +125,16 @@
           [attr.aria-label]="prefs.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
           [title]="prefs.isDark() ? 'Light Mode' : 'Dark Mode'"
         >
-          {{ prefs.isDark() ? '☀️' : '🌙' }}
+          @if (prefs.isDark()) {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          } @else {
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          }
         </button>
       </div>
     }
@@ -124,7 +142,6 @@
 
   @if (variant() === 'full' && isMenuOpen()) {
     <nav class="mobile-nav" aria-label="Mobile Navigation">
-
       <a routerLink="/transport" class="mobile-link" (click)="closeMenu()">
         {{ t().navServices }}
       </a>
@@ -169,7 +186,11 @@
           class="btn-icon"
           (click)="prefs.toggleTheme()"
         >
-          {{ prefs.isDark() ? '☀️ Light' : '🌙 Dark' }}
+          {{
+            prefs.isDark()
+              ? (prefs.lang() === 'ar' ? 'الوضع الفاتح' : 'Light Mode')
+              : (prefs.lang() === 'ar' ? 'الوضع الداكن' : 'Dark Mode')
+          }}
         </button>
       </div>
 

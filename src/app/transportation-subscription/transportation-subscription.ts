@@ -504,8 +504,8 @@ export class TransportationSubscription implements OnInit {
 
     if (!hasPickup && !hasDropoff) {
       return isAr
-        ? `${stop.name} • المواعيد غير محددة (غير متاحة للاختيار)`
-        : `${stop.name} • Schedule not set (unavailable)`;
+        ? `${stop.name} — المواعيد غير محددة (غير متاحة للاختيار)`
+        : `${stop.name} — Schedule not set (unavailable)`;
     }
 
     const parts: string[] = [];
@@ -515,7 +515,7 @@ export class TransportationSubscription implements OnInit {
     if (hasDropoff) {
       parts.push(`${this.t().dropoffTimeLabel}: ${stop.dropoffTime.trim()}`);
     }
-    const label = `${stop.name} • ${parts.join(' | ')}`;
+    const label = `${stop.name} — ${parts.join(' | ')}`;
 
     if (!this.isStopSelectable(stop)) {
       const type = this.selectedTransportType();

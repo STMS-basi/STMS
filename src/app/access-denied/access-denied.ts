@@ -12,7 +12,7 @@ import { PreferencesService } from '../services/preferences.service';
 
       <main class="access-denied-main">
         <section class="access-denied-card" aria-labelledby="access-denied-title">
-          <span class="access-code">403</span>
+          <span class="access-code">HTTP 403</span>
           <h1 id="access-denied-title">
             {{ isArabic() ? 'غير مصرح لك بالوصول إلى هذه الصفحة' : 'Access Denied' }}
           </h1>
@@ -39,42 +39,42 @@ import { PreferencesService } from '../services/preferences.service';
   styles: `
     .access-denied-main {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: flex-start;
+      justify-content: flex-start;
       min-height: calc(100vh - 80px);
-      padding: 2rem 1rem;
-      background-color: var(--bg-main);
+      padding: 3.5rem var(--page-gutter);
+      background-color: var(--bg-alt);
     }
 
     .access-denied-card {
       max-width: 520px;
       width: 100%;
-      padding: 2.5rem 2rem;
-      text-align: center;
+      padding: 2rem;
+      text-align: start;
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: 8px;
     }
 
     .access-code {
       display: inline-block;
-      padding: 0.35rem 0.9rem;
-      margin-bottom: 1rem;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      padding: 0.2rem 0.55rem;
+      margin-bottom: 0.85rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
       color: var(--primary-text);
       background-color: var(--primary-light);
     }
 
     h1 {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
       color: var(--text-main);
-      font-size: 1.65rem;
+      font-size: 1.5rem;
     }
 
     p {
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
       color: var(--text-muted);
       line-height: 1.6;
     }
@@ -82,7 +82,7 @@ import { PreferencesService } from '../services/preferences.service';
     .access-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 0.75rem;
     }
   `,

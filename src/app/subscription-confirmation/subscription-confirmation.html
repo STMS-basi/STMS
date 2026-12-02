@@ -4,10 +4,8 @@
   <main class="confirmation-main">
     <section class="section" aria-labelledby="confirmation-heading">
       <div class="section-container">
-        <!-- Success Banner -->
+        <!-- Confirmation Header (start-aligned, no glowing badge) -->
         <div class="confirmation-header">
-          <div class="success-icon-badge" aria-hidden="true">&#10003;</div>
-          <span class="section-badge">{{ t().confirmationTitle }}</span>
           <h1 id="confirmation-heading" class="section-title">{{ t().confirmationTitle }}</h1>
           <p class="section-subtitle">{{ t().confirmationSubtitle }}</p>
         </div>
@@ -23,11 +21,11 @@
 
               <div class="ref-status">
                 <span class="ref-label">{{ t().statusLabel }}</span>
-                <span class="status-pill status-pending">{{ t().statusPending }}</span>
+                <span class="status-pending">{{ t().statusPending }}</span>
               </div>
             </div>
 
-            <!-- Details Grid -->
+            <!-- Details Grid (divided sections inside container, not nested cards) -->
             <div class="details-grid">
               <!-- Student Info -->
               <div class="details-block">
@@ -47,7 +45,7 @@
                 <h2 class="block-title">{{ t().routeDetailsHeader }}</h2>
                 <div class="detail-row">
                   <span class="detail-name">{{ t().selectRouteStep }}</span>
-                  <strong class="detail-val">{{ sub.routeNumber }} &bull; {{ sub.routeName }}</strong>
+                  <strong class="detail-val">{{ sub.routeNumber }} - {{ sub.routeName }}</strong>
                 </div>
                 <div class="detail-row">
                   <span class="detail-name">{{ t().selectedStopLabel }}</span>
@@ -101,12 +99,19 @@
 
             <!-- Important Notice Box -->
             <div class="office-notice-box">
-              <span class="notice-icon" aria-hidden="true">&#9432;</span>
               <p class="notice-text">{{ t().officeReviewNotice }}</p>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Action Buttons (One primary CTA + quiet secondary actions) -->
             <div class="confirmation-actions">
+              <a routerLink="/" class="btn btn-primary">
+                {{ t().backToHomeBtn }}
+              </a>
+
+              <a routerLink="/students" class="btn btn-outline">
+                {{ t().registerAnotherStudentBtn }}
+              </a>
+
               <button
                 type="button"
                 class="btn btn-outline"
@@ -114,14 +119,6 @@
               >
                 {{ t().printConfirmationBtn }}
               </button>
-
-              <a routerLink="/students" class="btn btn-secondary">
-                {{ t().registerAnotherStudentBtn }}
-              </a>
-
-              <a routerLink="/" class="btn btn-primary">
-                {{ t().backToHomeBtn }}
-              </a>
             </div>
           </div>
         } @else {
@@ -154,4 +151,3 @@
     </div>
   </footer>
 </div>
-
