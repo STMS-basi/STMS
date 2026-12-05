@@ -190,9 +190,7 @@
 .summary-card {
   padding: 1.5rem;
   background-color: var(--bg-card);
-  position: sticky;
-  top: 86px;
-  z-index: 10;
+  position: static;
 }
 
 .summary-heading {
@@ -300,9 +298,6 @@
 @media (max-width: 900px) {
   .subscription-grid {
     grid-template-columns: 1fr;
-  }
-  .summary-card {
-    position: static;
   }
 }
 

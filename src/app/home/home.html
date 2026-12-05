@@ -2,207 +2,119 @@
   <app-header />
 
   <main>
-    <!-- Split Hero Section -->
+    <!-- Hero Section -->
     <section class="hero-section" aria-labelledby="hero-title">
-      <div class="hero-container hero-split">
-        <div class="hero-copy">
-          <h1 id="hero-title" class="hero-title">
-            {{ t().heroTitle }}
-          </h1>
-          <p class="hero-description">
-            {{ t().heroDesc }}
-          </p>
-          <div class="hero-actions">
-            @if (!isAuthenticated()) {
-              <a routerLink="/register" class="btn btn-primary btn-lg">
-                {{ t().heroRegisterNow }}
-              </a>
-              <a routerLink="/routes" class="btn btn-outline btn-lg">
-                {{ t().navRoutesSafety }}
-              </a>
-              <a routerLink="/transport" class="hero-text-link">
-                {{ t().heroViewServices }}
-              </a>
-              <a routerLink="/login" class="hero-text-link">
-                {{ t().heroLogin }}
-              </a>
-            } @else if (isAdmin()) {
-              <a routerLink="/admin-dashboard" class="btn btn-primary btn-lg">
-                {{ prefs.lang() === 'ar' ? 'لوحة تحكم المسؤول' : 'Admin Dashboard' }}
-              </a>
-              <a routerLink="/routes" class="btn btn-outline btn-lg">
-                {{ t().navRoutesSafety }}
-              </a>
-            } @else {
-              <a routerLink="/subscription" class="btn btn-primary btn-lg">
-                {{ prefs.lang() === 'ar' ? 'طلب اشتراك' : 'Request Subscription' }}
-              </a>
-              <a routerLink="/my-transportation" class="btn btn-outline btn-lg">
-                {{ prefs.lang() === 'ar' ? 'تفاصيل النقل' : 'My Transportation' }}
-              </a>
-              <a routerLink="/routes" class="hero-text-link">
-                {{ t().navRoutesSafety }}
-              </a>
-            }
-          </div>
+      <div class="hero-container">
+        <h1 id="hero-title" class="hero-title">
+          {{ t().heroTitle }}
+        </h1>
+        <p class="hero-description">
+          {{ t().heroDesc }}
+        </p>
+        <div class="hero-actions">
+          @if (!isAuthenticated()) {
+            <a routerLink="/register" class="btn btn-primary btn-lg">
+              {{ t().heroRegisterNow }}
+            </a>
+            <a routerLink="/routes" class="btn btn-outline btn-lg">
+              {{ t().navRoutesSafety }}
+            </a>
+          } @else if (isAdmin()) {
+            <a routerLink="/admin-dashboard" class="btn btn-primary btn-lg">
+              {{ prefs.lang() === 'ar' ? 'لوحة تحكم المسؤول' : 'Admin Dashboard' }}
+            </a>
+            <a routerLink="/routes" class="btn btn-outline btn-lg">
+              {{ t().navRoutesSafety }}
+            </a>
+          } @else {
+            <a routerLink="/subscription" class="btn btn-primary btn-lg">
+              {{ prefs.lang() === 'ar' ? 'طلب اشتراك' : 'Request Subscription' }}
+            </a>
+            <a routerLink="/my-transportation" class="btn btn-outline btn-lg">
+              {{ prefs.lang() === 'ar' ? 'تفاصيل النقل' : 'My Transportation' }}
+            </a>
+          }
         </div>
-
-        <aside class="hero-schedule-panel" aria-label="Service Schedule & Plans Summary">
-          <div class="schedule-panel-header">
-            <span>{{ prefs.lang() === 'ar' ? 'ملخص التشغيل والرسوم' : 'Operations & Plans Overview' }}</span>
-            <a routerLink="/routes" class="panel-header-link">{{ t().navRoutesSafety }}</a>
-          </div>
-          <dl class="schedule-facts-grid">
-            <div class="schedule-fact-cell">
-              <dt>{{ t().pickupTimeLabel }}</dt>
-              <dd>{{ prefs.lang() === 'ar' ? 'الوصول قبل 7:30 صباحاً' : 'Campus arrival by 7:30 AM' }}</dd>
-            </div>
-            <div class="schedule-fact-cell">
-              <dt>{{ t().dropoffTimeLabel }}</dt>
-              <dd>{{ prefs.lang() === 'ar' ? 'الانطلاق من 3:15 مساءً' : 'Departures from 3:15 PM' }}</dd>
-            </div>
-            <div class="schedule-fact-cell">
-              <dt>{{ t().typeRoundTrip }}</dt>
-              <dd>300 JOD</dd>
-            </div>
-            <div class="schedule-fact-cell">
-              <dt>{{ t().typeOneWay }}</dt>
-              <dd>150 JOD</dd>
-            </div>
-          </dl>
-          <div class="schedule-panel-footer">
-            <span>{{ prefs.lang() === 'ar' ? 'مناطق الخدمة: شمال، غرب، شرق عمّان ووسط البلد' : 'Coverage: North, West, East Amman & Downtown' }}</span>
-            <a routerLink="/transport" class="panel-header-link">{{ t().heroViewServices }}</a>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- Services Section (Full-width unified 3-column grid) -->
+    <!-- Services Section -->
     <section id="services" class="section services-section" aria-labelledby="services-title">
       <div class="section-container">
         <div class="section-top-bar">
-          <div class="section-header-inline">
-            <h2 id="services-title" class="section-title">{{ t().servicesTitle }}</h2>
-            <p class="section-subtitle">
-              {{ t().servicesSubtitle }}
-            </p>
-          </div>
-          <a
-            [routerLink]="isAuthenticated() ? '/transport' : '/register'"
-            class="btn btn-secondary"
-          >
-            {{ isAuthenticated() ? t().heroViewServices : t().servicesActionBtn }}
-          </a>
+          <h2 id="services-title" class="section-title">{{ t().servicesTitle }}</h2>
+          <a routerLink="/transport" class="section-link">{{ t().heroViewServices }}</a>
         </div>
 
         <div class="services-grid">
           @for (service of serviceList(); track service.title) {
-            <article class="service-cell service-card">
-              <div class="service-icon-wrapper">
-                <img
-                  [ngSrc]="service.iconSrc"
-                  [width]="service.width"
-                  [height]="service.height"
-                  [alt]="service.iconAlt"
-                  class="service-icon-img"
-                />
-              </div>
-              <h3 class="row-title">{{ service.title }}</h3>
-              <p class="row-text">{{ service.description }}</p>
+            <article class="service-item service-card">
+              <img
+                [ngSrc]="service.iconSrc"
+                [width]="service.width"
+                [height]="service.height"
+                [alt]="service.iconAlt"
+                class="service-icon-img"
+              />
+              <h3 class="item-title">{{ service.title }}</h3>
+              <p class="item-text">{{ service.description }}</p>
             </article>
           }
         </div>
       </div>
     </section>
 
-    <!-- General Information Section -->
+    <!-- Guidelines Summary Section -->
     <section id="information" class="section info-section" aria-labelledby="info-title">
       <div class="section-container">
-        <div class="section-header">
+        <div class="section-top-bar">
           <h2 id="info-title" class="section-title">{{ t().infoTitle }}</h2>
-          <p class="section-subtitle">
-            {{ t().infoSubtitle }}
-          </p>
+          <a routerLink="/routes" class="section-link">{{ t().navRoutesSafety }}</a>
         </div>
 
         <div class="info-columns">
           @for (card of infoCards(); track card.title) {
             <article class="info-column info-card">
-              <h3 class="column-title">{{ card.title }}</h3>
-              <ul class="points-list">
-                @for (point of card.points; track point) {
-                  <li class="point-item">
-                    <span>{{ point }}</span>
-                  </li>
-                }
-              </ul>
+              <h3 class="item-title">{{ card.title }}</h3>
+              <p class="item-text">{{ card.points[0] }}</p>
             </article>
           }
         </div>
       </div>
     </section>
 
-    <!-- Registration Call To Action (Dark split band, one main yellow button) -->
-    @if (!isAuthenticated()) {
-      <section id="register-cta" class="cta-section" aria-labelledby="cta-title">
-        <div class="cta-container">
-          <div class="cta-copy">
-            <h2 id="cta-title" class="cta-title">{{ t().ctaTitle }}</h2>
-            <p class="cta-description">
-              {{ t().ctaDesc }}
-            </p>
+    <!-- Compact Office Contact Strip -->
+    <section id="office" class="office-strip" aria-labelledby="office-title">
+      <div class="section-container">
+        <h2 id="office-title" class="office-strip-title">{{ t().officeTitle }}</h2>
+        <dl class="office-items">
+          <div class="office-item">
+            <dt>{{ t().officeLocationLabel }}</dt>
+            <dd>{{ officeDetails().location }}</dd>
           </div>
-          <div class="cta-actions">
-            <a routerLink="/register" class="btn btn-primary btn-lg">{{ t().ctaRegisterBtn }}</a>
-            <a routerLink="/login" class="btn btn-outline-white btn-lg">{{ t().ctaLoginBtn }}</a>
+          <div class="office-item">
+            <dt>{{ t().officeHoursLabel }}</dt>
+            <dd>{{ officeDetails().workingHours }}</dd>
           </div>
-        </div>
-      </section>
-    }
-
-    <!-- Office & Contact Details (Aligned bordered directory table) -->
-    <section id="office" class="section office-section" aria-labelledby="office-title">
-      <div class="section-container office-layout">
-        <div class="office-intro">
-          <h2 id="office-title" class="section-title">{{ t().officeTitle }}</h2>
-          <p class="section-subtitle">
-            {{ t().officeSubtitle }}
-          </p>
-        </div>
-
-        <dl class="office-directory">
-          <div class="office-row">
-            <dt class="office-label">{{ t().officeLocationLabel }}</dt>
-            <dd class="office-value">{{ officeDetails().location }}</dd>
-          </div>
-
-          <div class="office-row">
-            <dt class="office-label">{{ t().officeHoursLabel }}</dt>
-            <dd class="office-value">{{ officeDetails().workingHours }}</dd>
-          </div>
-
-          <div class="office-row">
-            <dt class="office-label">{{ t().officePhoneLabel }}</dt>
-            <dd class="office-value">
+          <div class="office-item">
+            <dt>{{ t().officePhoneLabel }}</dt>
+            <dd>
               <a [href]="'tel:' + officeDetails().phone" class="contact-link" dir="ltr">
                 {{ officeDetails().phone }}
               </a>
             </dd>
           </div>
-
-          <div class="office-row">
-            <dt class="office-label">{{ t().officeEmailLabel }}</dt>
-            <dd class="office-value">
+          <div class="office-item">
+            <dt>{{ t().officeEmailLabel }}</dt>
+            <dd>
               <a [href]="'mailto:' + officeDetails().email" class="contact-link" dir="ltr">
                 {{ officeDetails().email }}
               </a>
             </dd>
           </div>
-
-          <div class="office-row office-row-emergency">
-            <dt class="office-label">{{ t().officeEmergencyLabel }}</dt>
-            <dd class="office-value">
+          <div class="office-item">
+            <dt>{{ t().officeEmergencyLabel }}</dt>
+            <dd>
               <a [href]="'tel:' + officeDetails().emergencyHelpline" class="contact-link emergency-text" dir="ltr">
                 {{ officeDetails().emergencyHelpline }}
               </a>
