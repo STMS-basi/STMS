@@ -1,16 +1,10 @@
-
 <div class="page-container">
   <app-header />
 
   <main class="payment-main">
     <section class="section">
       <div class="section-container">
-
         <div class="page-heading">
-          <span class="section-badge">
-            {{ prefs.lang() === 'ar' ? 'المدفوعات' : 'Payments' }}
-          </span>
-
           <h1 class="section-title">
             {{ prefs.lang() === 'ar' ? 'حالة الدفع' : 'Payment Status' }}
           </h1>
@@ -39,63 +33,42 @@
             </a>
           </div>
         } @else {
-
-          <div class="payment-summary-grid">
-
-            <div class="payment-summary-card">
-              <span class="payment-icon">📄</span>
-
-              <div>
-                <p>
-                  {{ prefs.lang() === 'ar' ? 'إجمالي الرسوم المستحقة' : 'Total Amount Due' }}
-                </p>
-
-                <h2>{{ totalDue() }} <small>JOD</small></h2>
-              </div>
+          <!-- Summary Strip (clean hairline cells, no icon boxes) -->
+          <div class="summary-strip">
+            <div class="summary-strip-cell">
+              <span class="summary-strip-label">
+                {{ prefs.lang() === 'ar' ? 'إجمالي الرسوم المستحقة' : 'Total Amount Due' }}
+              </span>
+              <strong class="summary-strip-value">{{ totalDue() }} <small>JOD</small></strong>
             </div>
 
-            <div class="payment-summary-card">
-              <span class="payment-icon">✓</span>
-
-              <div>
-                <p>
-                  {{ prefs.lang() === 'ar' ? 'إجمالي المبلغ المسجل كمدفوع' : 'Total Amount Recorded as Paid' }}
-                </p>
-
-                <h2>{{ totalPaid() }} <small>JOD</small></h2>
-              </div>
+            <div class="summary-strip-cell">
+              <span class="summary-strip-label">
+                {{ prefs.lang() === 'ar' ? 'إجمالي المبلغ المسجل كمدفوع' : 'Total Amount Recorded as Paid' }}
+              </span>
+              <strong class="summary-strip-value">{{ totalPaid() }} <small>JOD</small></strong>
             </div>
 
-            <div class="payment-summary-card outstanding-card">
-              <span class="payment-icon">!</span>
-
-              <div>
-                <p>
-                  {{ prefs.lang() === 'ar' ? 'الرصيد المستحق حسب السجلات' : 'Outstanding Balance in Portal' }}
-                </p>
-
-                <h2>{{ totalOutstanding() }} <small>JOD</small></h2>
-              </div>
+            <div class="summary-strip-cell">
+              <span class="summary-strip-label">
+                {{ prefs.lang() === 'ar' ? 'الرصيد المستحق حسب السجلات' : 'Outstanding Balance in Portal' }}
+              </span>
+              <strong class="summary-strip-value">{{ totalOutstanding() }} <small>JOD</small></strong>
             </div>
-
           </div>
 
           <div class="administration-notice">
-            <span class="notice-icon">ℹ</span>
+            <h3>
+              {{ prefs.lang() === 'ar'
+                ? 'الدفع من خلال إدارة المدرسة'
+                : 'Payment Managed by School Administration' }}
+            </h3>
 
-            <div>
-              <h3>
-                {{ prefs.lang() === 'ar'
-                  ? 'الدفع من خلال إدارة المدرسة'
-                  : 'Payment Managed by School Administration' }}
-              </h3>
-
-              <p>
-                {{ prefs.lang() === 'ar'
-                  ? 'لا تتم معالجة المدفوعات عبر الإنترنت في هذا النظام. تقوم إدارة المدرسة بتسجيل وتحديث حالات الدفع. يرجى مراجعة الإدارة لتأكيد المبالغ المدفوعة والرصيد المستحق.'
-                  : 'Online payments are not processed through this system. The school administration records and updates payment statuses. Please contact the administration to confirm payments and outstanding balances.' }}
-              </p>
-            </div>
+            <p>
+              {{ prefs.lang() === 'ar'
+                ? 'لا تتم معالجة المدفوعات عبر الإنترنت في هذا النظام. تقوم إدارة المدرسة بتسجيل وتحديث حالات الدفع. يرجى مراجعة الإدارة لتأكيد المبالغ المدفوعة والرصيد المستحق.'
+                : 'Online payments are not processed through this system. The school administration records and updates payment statuses. Please contact the administration to confirm payments and outstanding balances.' }}
+            </p>
           </div>
 
           <div class="records-heading">
@@ -111,8 +84,6 @@
 
           @if (payments().length === 0) {
             <div class="card empty-card">
-              <div class="empty-icon">📄</div>
-
               <h2>
                 {{ prefs.lang() === 'ar' ? 'لا توجد سجلات دفع' : 'No Payment Records' }}
               </h2>
@@ -128,15 +99,12 @@
               </a>
             </div>
           } @else {
-
             <div class="payment-records">
-
               @for (
                 payment of payments();
                 track (payment.paymentId ? 'pay-' + payment.paymentId : 'sub-' + payment.subscription.subscriptionId + '-' + $index)
               ) {
                 <article class="payment-card card">
-
                   <div class="payment-card-header">
                     <div>
                       <span class="record-label">
@@ -180,7 +148,6 @@
                   </div>
 
                   <div class="payment-amounts">
-
                     @if (payment.isPayable) {
                       <div class="amount-item">
                         <span>
@@ -240,7 +207,6 @@
                         </strong>
                       </div>
                     }
-
                   </div>
 
                   @if (hasPeriodDates(payment.subscription)) {
@@ -288,16 +254,13 @@
                       {{ prefs.lang() === 'ar' ? 'عرض التفاصيل' : 'View Details' }}
                     </button>
                   </div>
-
                 </article>
               }
-
             </div>
           }
 
           @if (selectedPayment(); as payment) {
             <div class="modal-overlay" (click)="closePaymentDetails()">
-
               <div
                 class="payment-modal card"
                 role="dialog"
@@ -305,7 +268,6 @@
                 aria-labelledby="payment-modal-title"
                 (click)="$event.stopPropagation()"
               >
-
                 <div class="modal-header">
                   <h2 id="payment-modal-title">
                     {{ prefs.lang() === 'ar' ? 'تفاصيل الدفع والاشتراك' : 'Payment & Subscription Details' }}
@@ -322,7 +284,6 @@
                 </div>
 
                 <div class="modal-details">
-
                   <p>
                     <strong>{{ prefs.lang() === 'ar' ? 'رقم الاشتراك:' : 'Subscription Reference:' }}</strong>
                     {{ payment.subscription.referenceNumber }}
@@ -420,7 +381,6 @@
                             : 'Please contact the school administration to confirm payments and update the records.')
                     }}
                   </div>
-
                 </div>
 
                 <button
@@ -430,13 +390,10 @@
                 >
                   {{ prefs.lang() === 'ar' ? 'إغلاق' : 'Close' }}
                 </button>
-
               </div>
             </div>
           }
-
         }
-
       </div>
     </section>
   </main>

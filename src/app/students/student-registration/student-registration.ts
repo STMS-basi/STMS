@@ -1,4 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   AbstractControl,
   NonNullableFormBuilder,
@@ -10,6 +11,7 @@ import { RouterLink } from '@angular/router';
 import { Header } from '../../header/header';
 import { PreferencesService } from '../../services/preferences.service';
 import { CreateStudentPayload, StudentItem, StudentService } from '../../services/student.service';
+import { nonBlankValidator } from '../../parent-registration/parent-registration';
 
 function getLocalTodayIso(): string {
   const now = new Date();
@@ -88,7 +90,7 @@ export class StudentRegistration implements OnInit {
   ];
 
   protected readonly studentForm = this.fb.group({
-    fullName: ['', [Validators.required, Validators.minLength(3)]],
+    fullName: ['', [nonBlankValidator(3, true)]],
     grade: ['', [Validators.required]],
     className: ['', [Validators.required]],
     dateOfBirth: ['', [pastDateValidator]],
@@ -96,7 +98,29 @@ export class StudentRegistration implements OnInit {
   });
 
   public ngOnInit(): void {
-    this.studentService.fetchStudents().subscribe();
+    this.studentService.fetchStudents().subscribe(() => {
+      if (this.studentService.lastErrorStatus() === 401) {
+        this.errorMessage.set(
+          this.prefs.lang() === 'ar'
+            ? 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.'
+            : 'Your session has expired. Please log in again.'
+        );
+      }
+    });
+  }
+
+  private resolveHttpError(err: unknown): string {
+    if (err instanceof HttpErrorResponse) {
+      if (err.status === 401) {
+        return this.prefs.lang() === 'ar'
+          ? 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.'
+          : 'Your session has expired. Please log in again.';
+      }
+      if (err.error && typeof err.error === 'object' && 'message' in err.error) {
+        return String(err.error.message);
+      }
+    }
+    return this.t().serverConnectionError;
   }
 
   protected isFieldInvalid(fieldName: string): boolean {
@@ -132,9 +156,9 @@ export class StudentRegistration implements OnInit {
           this.successMessage.set(this.t().studentUpdatedSuccess);
           this.resetForm();
         },
-        error: () => {
+        error: (err: unknown) => {
           this.isSubmitting.set(false);
-          this.errorMessage.set(this.t().serverConnectionError);
+          this.errorMessage.set(this.resolveHttpError(err));
         },
       });
     } else {
@@ -144,9 +168,9 @@ export class StudentRegistration implements OnInit {
           this.successMessage.set(this.t().studentSavedSuccess);
           this.resetForm();
         },
-        error: () => {
+        error: (err: unknown) => {
           this.isSubmitting.set(false);
-          this.errorMessage.set(this.t().serverConnectionError);
+          this.errorMessage.set(this.resolveHttpError(err));
         },
       });
     }
@@ -177,8 +201,8 @@ export class StudentRegistration implements OnInit {
         }
         this.successMessage.set(this.t().studentDeletedSuccess);
       },
-      error: () => {
-        this.errorMessage.set(this.t().serverConnectionError);
+      error: (err: unknown) => {
+        this.errorMessage.set(this.resolveHttpError(err));
       },
     });
   }

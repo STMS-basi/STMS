@@ -6,7 +6,6 @@
       <div class="section-container">
         <!-- Header -->
         <div class="section-header">
-          <span class="section-badge">{{ t().navSubscription }}</span>
           <h1 id="sub-page-title" class="section-title">{{ t().subPageTitle }}</h1>
           <p class="section-subtitle">{{ t().subPageSubtitle }}</p>
         </div>
@@ -14,10 +13,10 @@
         @if (registrationInfo(); as info) {
         <div class="registration-banner" [class.banner-open]="info.registrationOpen || info.isRegistrationOpen"
           [class.banner-closed]="!(info.registrationOpen || info.isRegistrationOpen)" role="status">
-          <span class="banner-icon">{{ (info.registrationOpen || info.isRegistrationOpen) ? '🟢' : '🔴' }}</span>
+          <span class="status-dot" aria-hidden="true"></span>
           <div class="banner-text">
             <strong>
-              <bdi>{{ formatSemesterName(info.semesterName) }}</bdi> &bull;
+              <bdi>{{ formatSemesterName(info.semesterName) }}</bdi> —
               {{ (info.registrationOpen || info.isRegistrationOpen)
               ? (prefs.lang() === 'ar' ? 'التسجيل متاح حالياً' : 'Registration is currently open')
               : (prefs.lang() === 'ar' ? 'التسجيل مغلق حالياً' : 'Registration is currently closed') }}
@@ -30,10 +29,6 @@
                 <span>{{ prefs.lang() === 'ar' ? 'تاريخ الفتح:' : 'Opens:' }}</span>
                 <bdi>{{ openDate }}</bdi>
               </span>
-              }
-              @if (formatBannerDate(info.rawRegistrationOpenDate, info.registrationOpenDate) &&
-              formatBannerDate(info.rawStartDate, info.startDate)) {
-              <span aria-hidden="true">&bull;</span>
               }
               @if (formatBannerDate(info.rawStartDate, info.startDate); as startDate) {
               <span class="banner-date-item">
@@ -82,7 +77,7 @@
                   <option [value]="0" disabled>{{ t().selectStudentPlaceholder }}</option>
                   @for (student of students(); track student.studentId) {
                   <option [value]="student.studentId">
-                    {{ student.fullName }} ({{ student.grade }} &bull; {{ student.className }})
+                    {{ student.fullName }} ({{ student.grade }} - {{ student.className }})
                   </option>
                   }
                 </select>
@@ -104,7 +99,7 @@
                   <option [value]="r.routeId">
                     {{ r.routeNumber }}: {{ r.name }} ({{ r.serviceArea }})
                     @if (routeRemainingSeats(r) !== null) {
-                    &bull; {{ routeRemainingSeats(r) }}
+                    — {{ routeRemainingSeats(r) }}
                     {{
                     prefs.lang() === 'ar'
                     ? 'مقعد متاح'
@@ -120,10 +115,8 @@
                 <p class="capacity-warning-text">
                   {{
                   prefs.lang() === 'ar'
-                  ? 'لا توجد مسارات مؤهلة للاشتراك حالياً (يجب أن يكون المسار نشطاً وبمقاعد متاحة ومعيّناً له حافلة
-                  وسائق نشطان).'
-                  : 'No eligible routes are currently available (routes must be active with available seats and an
-                  assigned active bus and driver).'
+                  ? 'لا توجد مسارات مؤهلة للاشتراك حالياً (يجب أن يكون المسار نشطاً وبمقاعد متاحة ومعيّناً له حافلة وسائق نشطان).'
+                  : 'No eligible routes are currently available (routes must be active with available seats and an assigned active bus and driver).'
                   }}
                 </p>
                 }
@@ -172,10 +165,8 @@
                   <p class="capacity-warning-text">
                     {{
                     prefs.lang() === 'ar'
-                    ? 'لا توجد محطات بمواعيد صعود أو نزول محددة على هذا المسار حالياً، ولا يمكن إتمام الاشتراك لحين
-                    تحديد المواعيد.'
-                    : 'No stops on this route have scheduled pickup or drop-off times yet. Please wait until times are
-                    configured or select another route.'
+                    ? 'لا توجد محطات بمواعيد صعود أو نزول محددة على هذا المسار حالياً، ولا يمكن إتمام الاشتراك لحين تحديد المواعيد.'
+                    : 'No stops on this route have scheduled pickup or drop-off times yet. Please wait until times are configured or select another route.'
                     }}
                   </p>
                 </div>
@@ -183,10 +174,8 @@
                 <p class="stop-schedule-note">
                   {{
                   prefs.lang() === 'ar'
-                  ? 'ملاحظة: المحطات التي لم تُحدد مواعيدها بعد غير متاحة للاختيار لحين تسجيل مواعيد الصعود والنزول
-                  الخاصة بها.'
-                  : 'Note: Stops without scheduled pickup or drop-off times are disabled and unavailable until their
-                  times are set.'
+                  ? 'ملاحظة: المحطات التي لم تُحدد مواعيدها بعد غير متاحة للاختيار لحين تسجيل مواعيد الصعود والنزول الخاصة بها.'
+                  : 'Note: Stops without scheduled pickup or drop-off times are disabled and unavailable until their times are set.'
                   }}
                 </p>
                 }
