@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
-import { Observable, catchError, of, tap } from 'rxjs';
+import { Observable, catchError, map, of, tap } from 'rxjs';
 import { AuthService } from './auth.service';
 
 export interface StudentItem {
@@ -33,6 +33,8 @@ export class StudentService {
 
   private readonly studentsSignal = signal<StudentItem[]>(this.loadStoredStudents());
   public readonly students = this.studentsSignal.asReadonly();
+  private readonly lastErrorStatusSignal = signal<number | null>(null);
+  public readonly lastErrorStatus = this.lastErrorStatusSignal.asReadonly();
   private activeStorageKey = this.getStorageKey();
 
   constructor() {
@@ -110,9 +112,11 @@ export class StudentService {
   public fetchStudents(): Observable<StudentItem[]> {
     const currentLocal = this.loadStoredStudents();
     this.studentsSignal.set(currentLocal);
+    this.lastErrorStatusSignal.set(null);
 
     return this.http.get<StudentItem[]>('/api/students').pipe(
       tap((students) => {
+        this.lastErrorStatusSignal.set(null);
         if (Array.isArray(students)) {
           const parentEmail = this.getParentEmail();
           const scoped = students.map((s) => ({
@@ -123,22 +127,29 @@ export class StudentService {
           this.persistStoredStudents(scoped);
         }
       }),
-      catchError(() => of(currentLocal))
+      catchError((err: unknown) => {
+        const status = err instanceof HttpErrorResponse ? err.status : 0;
+        this.lastErrorStatusSignal.set(status);
+        return of(currentLocal);
+      })
     );
   }
 
   /** Fetch strictly from GET /api/students for the authenticated user without reading localStorage fallback. */
   public fetchLiveStudents(): Observable<StudentItem[]> {
     if (!this.authService.isAuthenticated()) {
+      this.lastErrorStatusSignal.set(null);
       this.studentsSignal.set([]);
       return of([]);
     }
 
+    this.lastErrorStatusSignal.set(null);
     this.studentsSignal.set([]);
     const parentEmail = this.getParentEmail();
 
     return this.http.get<StudentItem[]>('/api/students').pipe(
       tap((students) => {
+        this.lastErrorStatusSignal.set(null);
         const scoped = Array.isArray(students)
           ? students.map((s) => ({
               ...s,
@@ -148,7 +159,9 @@ export class StudentService {
         this.studentsSignal.set(scoped);
         this.persistStoredStudents(scoped);
       }),
-      catchError(() => {
+      catchError((err: unknown) => {
+        const status = err instanceof HttpErrorResponse ? err.status : 0;
+        this.lastErrorStatusSignal.set(status);
         this.studentsSignal.set([]);
         return of([]);
       })
@@ -156,44 +169,38 @@ export class StudentService {
   }
 
   public addStudent(payload: CreateStudentPayload): Observable<{ success: boolean; studentId: number }> {
-    const localId = Date.now();
-    const newStudent: StudentItem = {
-      studentId: localId,
-      parentEmail: this.getParentEmail(),
-      fullName: payload.fullName.trim(),
-      grade: payload.grade.trim(),
-      className: payload.className.trim(),
-      dateOfBirth: payload.dateOfBirth,
-      notes: payload.notes?.trim(),
-    };
-    const updated = [...this.studentsSignal(), newStudent];
-    this.studentsSignal.set(updated);
-    this.persistStoredStudents(updated);
+    const trimmedFullName = payload.fullName.trim();
+    const trimmedGrade = payload.grade.trim();
+    const trimmedClassName = payload.className.trim();
+    const trimmedNotes = payload.notes?.trim() || undefined;
 
-    // Dispatch HTTP POST to backend API
-    this.http
+    return this.http
       .post<{ message?: string; studentId: number }>('/api/students', {
-        fullName: payload.fullName.trim(),
-        grade: payload.grade.trim(),
-        className: payload.className.trim(),
+        fullName: trimmedFullName,
+        grade: trimmedGrade,
+        className: trimmedClassName,
         dateOfBirth: payload.dateOfBirth || null,
-        notes: payload.notes?.trim() || null,
+        notes: trimmedNotes || null,
       })
       .pipe(
-        tap((res) => {
-          if (res && res.studentId) {
-            const synced = this.studentsSignal().map((s) =>
-              s.studentId === localId ? { ...s, studentId: res.studentId } : s
-            );
-            this.studentsSignal.set(synced);
-            this.persistStoredStudents(synced);
-          }
-        }),
-        catchError(() => of(null))
-      )
-      .subscribe();
-
-    return of({ success: true, studentId: localId });
+        map((res) => {
+          const createdId = Number(res?.studentId ?? 0) || Date.now();
+          const newStudent: StudentItem = {
+            studentId: createdId,
+            parentEmail: this.getParentEmail(),
+            fullName: trimmedFullName,
+            grade: trimmedGrade,
+            className: trimmedClassName,
+            dateOfBirth: payload.dateOfBirth,
+            notes: trimmedNotes,
+          };
+          const updated = [...this.studentsSignal(), newStudent];
+          this.studentsSignal.set(updated);
+          this.persistStoredStudents(updated);
+          this.lastErrorStatusSignal.set(null);
+          return { success: true, studentId: createdId };
+        })
+      );
   }
 
   public updateStudent(id: number, payload: CreateStudentPayload): Observable<{ success: boolean }> {
@@ -202,34 +209,39 @@ export class StudentService {
       return of({ success: false });
     }
 
-    const updated = this.studentsSignal().map((s) =>
-      s.studentId === id
-        ? {
-            ...s,
-            fullName: payload.fullName.trim(),
-            grade: payload.grade.trim(),
-            className: payload.className.trim(),
-            dateOfBirth: payload.dateOfBirth,
-            notes: payload.notes?.trim(),
-          }
-        : s
-    );
-    this.studentsSignal.set(updated);
-    this.persistStoredStudents(updated);
+    const trimmedFullName = payload.fullName.trim();
+    const trimmedGrade = payload.grade.trim();
+    const trimmedClassName = payload.className.trim();
+    const trimmedNotes = payload.notes?.trim() || undefined;
 
-    // Dispatch HTTP PUT to backend API
-    this.http
+    return this.http
       .put(`/api/students/${id}`, {
-        fullName: payload.fullName.trim(),
-        grade: payload.grade.trim(),
-        className: payload.className.trim(),
+        fullName: trimmedFullName,
+        grade: trimmedGrade,
+        className: trimmedClassName,
         dateOfBirth: payload.dateOfBirth || null,
-        notes: payload.notes?.trim() || null,
+        notes: trimmedNotes || null,
       })
-      .pipe(catchError(() => of(null)))
-      .subscribe();
-
-    return of({ success: true });
+      .pipe(
+        map(() => {
+          const updated = this.studentsSignal().map((s) =>
+            s.studentId === id
+              ? {
+                  ...s,
+                  fullName: trimmedFullName,
+                  grade: trimmedGrade,
+                  className: trimmedClassName,
+                  dateOfBirth: payload.dateOfBirth,
+                  notes: trimmedNotes,
+                }
+              : s
+          );
+          this.studentsSignal.set(updated);
+          this.persistStoredStudents(updated);
+          this.lastErrorStatusSignal.set(null);
+          return { success: true };
+        })
+      );
   }
 
   public deleteStudent(id: number): Observable<{ success: boolean }> {
@@ -238,16 +250,14 @@ export class StudentService {
       return of({ success: false });
     }
 
-    const updated = this.studentsSignal().filter((s) => s.studentId !== id);
-    this.studentsSignal.set(updated);
-    this.persistStoredStudents(updated);
-
-    // Dispatch HTTP DELETE to backend API
-    this.http
-      .delete(`/api/students/${id}`)
-      .pipe(catchError(() => of(null)))
-      .subscribe();
-
-    return of({ success: true });
+    return this.http.delete(`/api/students/${id}`).pipe(
+      map(() => {
+        const updated = this.studentsSignal().filter((s) => s.studentId !== id);
+        this.studentsSignal.set(updated);
+        this.persistStoredStudents(updated);
+        this.lastErrorStatusSignal.set(null);
+        return { success: true };
+      })
+    );
   }
 }

@@ -355,6 +355,20 @@ export class TransportationSubscription implements OnInit {
     this.isLoadingStudents.set(true);
     this.studentService.fetchLiveStudents().subscribe((students) => {
       this.isLoadingStudents.set(false);
+      const errStatus = this.studentService.lastErrorStatus();
+      if (errStatus === 401) {
+        this.errorMessage.set(
+          this.prefs.lang() === 'ar'
+            ? 'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى لعرض الطلاب المسجلين.'
+            : 'Your session has expired. Please log in again to load your registered students.'
+        );
+      } else if (errStatus !== null) {
+        this.errorMessage.set(
+          this.prefs.lang() === 'ar'
+            ? 'تعذر تحميل قائمة الطلاب من الخادم. يرجى المحاولة مرة أخرى.'
+            : 'Could not load your registered students from the server. Please try again.'
+        );
+      }
       this.applyStudentParam(students);
     });
   }
