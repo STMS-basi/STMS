@@ -1,12 +1,10 @@
-
 <div class="page-container">
   <app-header />
 
   <main>
-    <!-- Hero / Introduction Section -->
+    <!-- Hero Section -->
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="hero-container">
-        <span class="tag">{{ t().heroTag }}</span>
         <h1 id="hero-title" class="hero-title">
           {{ t().heroTitle }}
         </h1>
@@ -14,28 +12,25 @@
           {{ t().heroDesc }}
         </p>
         <div class="hero-actions">
-          <a routerLink="/transport" class="btn btn-primary btn-lg">
-            {{ t().heroViewServices }}
-          </a>
-          <a routerLink="/routes" class="btn btn-primary btn-lg">
-            {{ t().navRoutesSafety }}
-          </a>
           @if (!isAuthenticated()) {
             <a routerLink="/register" class="btn btn-primary btn-lg">
               {{ t().heroRegisterNow }}
             </a>
-            <a routerLink="/login" class="btn btn-primary btn-lg">
-              {{ t().heroLogin }}
+            <a routerLink="/routes" class="btn btn-outline btn-lg">
+              {{ t().navRoutesSafety }}
             </a>
           } @else if (isAdmin()) {
             <a routerLink="/admin-dashboard" class="btn btn-primary btn-lg">
               {{ prefs.lang() === 'ar' ? 'لوحة تحكم المسؤول' : 'Admin Dashboard' }}
             </a>
+            <a routerLink="/routes" class="btn btn-outline btn-lg">
+              {{ t().navRoutesSafety }}
+            </a>
           } @else {
             <a routerLink="/subscription" class="btn btn-primary btn-lg">
               {{ prefs.lang() === 'ar' ? 'طلب اشتراك' : 'Request Subscription' }}
             </a>
-            <a routerLink="/my-transportation" class="btn btn-primary btn-lg">
+            <a routerLink="/my-transportation" class="btn btn-outline btn-lg">
               {{ prefs.lang() === 'ar' ? 'تفاصيل النقل' : 'My Transportation' }}
             </a>
           }
@@ -46,133 +41,86 @@
     <!-- Services Section -->
     <section id="services" class="section services-section" aria-labelledby="services-title">
       <div class="section-container">
-        <div class="section-header">
-          <span class="section-badge">{{ t().servicesBadge }}</span>
+        <div class="section-top-bar">
           <h2 id="services-title" class="section-title">{{ t().servicesTitle }}</h2>
-          <p class="section-subtitle">
-            {{ t().servicesSubtitle }}
-          </p>
+          <a routerLink="/transport" class="section-link">{{ t().heroViewServices }}</a>
         </div>
 
-        <div class="cards-grid">
+        <div class="services-grid">
           @for (service of serviceList(); track service.title) {
-            <article class="card service-card">
-              <div class="service-icon-wrapper">
-                <img
-                  [ngSrc]="service.iconSrc"
-                  [width]="service.width"
-                  [height]="service.height"
-                  [alt]="service.iconAlt"
-                  class="service-icon-img"
-                />
-              </div>
-              <h3 class="card-title">{{ service.title }}</h3>
-              <p class="card-text">{{ service.description }}</p>
+            <article class="service-item service-card">
+              <img
+                [ngSrc]="service.iconSrc"
+                [width]="service.width"
+                [height]="service.height"
+                [alt]="service.iconAlt"
+                class="service-icon-img"
+              />
+              <h3 class="item-title">{{ service.title }}</h3>
+              <p class="item-text">{{ service.description }}</p>
             </article>
           }
-        </div>
-
-        <div class="section-action">
-          <a routerLink="/register" class="btn btn-primary">{{ t().servicesActionBtn }}</a>
         </div>
       </div>
     </section>
 
-    <!-- General Information Section -->
+    <!-- Guidelines Summary Section -->
     <section id="information" class="section info-section" aria-labelledby="info-title">
       <div class="section-container">
-        <div class="section-header">
-          <span class="section-badge">{{ t().infoBadge }}</span>
+        <div class="section-top-bar">
           <h2 id="info-title" class="section-title">{{ t().infoTitle }}</h2>
-          <p class="section-subtitle">
-            {{ t().infoSubtitle }}
-          </p>
+          <a routerLink="/routes" class="section-link">{{ t().navRoutesSafety }}</a>
         </div>
 
-        <div class="info-grid">
+        <div class="info-columns">
           @for (card of infoCards(); track card.title) {
-            <article class="card info-card">
-              <span class="category-pill">{{ card.category }}</span>
-              <h3 class="card-title">{{ card.title }}</h3>
-              <ul class="points-list">
-                @for (point of card.points; track point) {
-                  <li class="point-item">
-                    <span class="point-bullet" aria-hidden="true">✓</span>
-                    <span>{{ point }}</span>
-                  </li>
-                }
-              </ul>
+            <article class="info-column info-card">
+              <h3 class="item-title">{{ card.title }}</h3>
+              <p class="item-text">{{ card.points[0] }}</p>
             </article>
           }
         </div>
       </div>
     </section>
 
-    <!-- Registration Call To Action -->
-    @if (!isAuthenticated()) {
-      <section id="register-cta" class="cta-section" aria-labelledby="cta-title">
-        <div class="cta-container">
-          <h2 id="cta-title" class="cta-title">{{ t().ctaTitle }}</h2>
-          <p class="cta-description">
-            {{ t().ctaDesc }}
-          </p>
-          <div class="cta-actions">
-            <a routerLink="/register" class="btn btn-primary btn-lg">{{ t().ctaRegisterBtn }}</a>
-            <a routerLink="/login" class="btn btn-primary btn-lg">{{ t().ctaLoginBtn }}</a>
-          </div>
-        </div>
-      </section>
-    }
-
-    <!-- Office & Contact Details -->
-    <section id="office" class="section office-section" aria-labelledby="office-title">
+    <!-- Compact Office Contact Strip -->
+    <section id="office" class="office-strip" aria-labelledby="office-title">
       <div class="section-container">
-        <div class="section-header">
-          <span class="section-badge">{{ t().officeBadge }}</span>
-          <h2 id="office-title" class="section-title">{{ t().officeTitle }}</h2>
-          <p class="section-subtitle">
-            {{ t().officeSubtitle }}
-          </p>
-        </div>
-
-        <div class="office-grid">
-          <div class="card office-card">
-            <h3 class="office-label">{{ t().officeLocationLabel }}</h3>
-            <p class="office-value">{{ officeDetails().location }}</p>
+        <h2 id="office-title" class="office-strip-title">{{ t().officeTitle }}</h2>
+        <dl class="office-items">
+          <div class="office-item">
+            <dt>{{ t().officeLocationLabel }}</dt>
+            <dd>{{ officeDetails().location }}</dd>
           </div>
-
-          <div class="card office-card">
-            <h3 class="office-label">{{ t().officeHoursLabel }}</h3>
-            <p class="office-value">{{ officeDetails().workingHours }}</p>
+          <div class="office-item">
+            <dt>{{ t().officeHoursLabel }}</dt>
+            <dd>{{ officeDetails().workingHours }}</dd>
           </div>
-
-          <div class="card office-card">
-            <h3 class="office-label">{{ t().officePhoneLabel }}</h3>
-            <p class="office-value">
+          <div class="office-item">
+            <dt>{{ t().officePhoneLabel }}</dt>
+            <dd>
               <a [href]="'tel:' + officeDetails().phone" class="contact-link" dir="ltr">
                 {{ officeDetails().phone }}
               </a>
-            </p>
+            </dd>
           </div>
-
-          <div class="card office-card">
-            <h3 class="office-label">{{ t().officeEmailLabel }}</h3>
-            <p class="office-value">
+          <div class="office-item">
+            <dt>{{ t().officeEmailLabel }}</dt>
+            <dd>
               <a [href]="'mailto:' + officeDetails().email" class="contact-link" dir="ltr">
                 {{ officeDetails().email }}
               </a>
-            </p>
+            </dd>
           </div>
-
-          <div class="card office-card emergency-card">
-            <h3 class="office-label">{{ t().officeEmergencyLabel }}</h3>
-            <p class="office-value">
+          <div class="office-item">
+            <dt>{{ t().officeEmergencyLabel }}</dt>
+            <dd>
               <a [href]="'tel:' + officeDetails().emergencyHelpline" class="contact-link emergency-text" dir="ltr">
                 {{ officeDetails().emergencyHelpline }}
               </a>
-            </p>
+            </dd>
           </div>
-        </div>
+        </dl>
       </div>
     </section>
   </main>

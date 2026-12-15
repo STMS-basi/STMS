@@ -157,7 +157,7 @@ describe('Routes', () => {
     expect(html).not.toContain('R101');
   });
 
-  it('should render bottom CTA section with unified primary action buttons', () => {
+  it('should render bottom CTA section with one primary CTA and one secondary action', () => {
     fixture.detectChanges();
     httpTesting.expectOne('/api/routes').flush([]);
     fixture.detectChanges();
@@ -166,6 +166,7 @@ describe('Routes', () => {
       fixture.nativeElement.querySelectorAll('.cta-section .cta-actions a') as NodeListOf<HTMLAnchorElement>
     );
     expect(ctaButtons.length).toBe(2);
-    expect(ctaButtons.every((btn) => btn.classList.contains('btn-primary'))).toBe(true);
+    expect(ctaButtons[0].classList.contains('btn-primary')).toBe(true);
+    expect(ctaButtons[1].classList.contains('btn-outline-white')).toBe(true);
   });
 });

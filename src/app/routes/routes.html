@@ -1,13 +1,10 @@
 <div class="page-container">
-
   <app-header />
 
   <main>
-
     <!-- Hero Section -->
     <section class="hero-section" aria-labelledby="routes-hero-title">
       <div class="hero-container">
-
         <h1 id="routes-hero-title" class="hero-title">
           {{ translate('School Routes and Stops') }}
         </h1>
@@ -17,23 +14,20 @@
         </p>
 
         <div class="hero-actions">
-          <a routerLink="/transport" class="btn btn-primary btn-lg">
-            {{ translate('View Services') }}
-          </a>
-          <a routerLink="/subscription" class="btn btn-secondary btn-lg">
+          <a routerLink="/subscription" class="btn btn-primary btn-lg">
             {{ translate('Request Transportation') }}
           </a>
+          <a routerLink="/transport" class="btn btn-outline btn-lg">
+            {{ translate('View Services') }}
+          </a>
         </div>
-
       </div>
     </section>
 
     <!-- Routes Section -->
     <section class="section routes-section">
       <div class="section-container">
-
         <div class="section-header">
-
           <h2 class="section-title">
             {{ translate('Available Routes') }}
           </h2>
@@ -41,14 +35,11 @@
           <p class="section-subtitle">
             {{ translate('Search by route name or number and select your service area.') }}
           </p>
-
         </div>
 
         <!-- Search and Filters -->
         <div class="filter-panel">
-
           <div class="filter-field">
-
             <label for="route-search">
               {{ translate('Search Routes') }}
             </label>
@@ -61,11 +52,9 @@
               [value]="searchTerm()"
               (input)="updateSearch($event)"
             />
-
           </div>
 
           <div class="filter-field">
-
             <label for="service-area">
               {{ translate('Service Area') }}
             </label>
@@ -76,7 +65,6 @@
               [value]="selectedArea()"
               (change)="updateArea($event)"
             >
-
               <option value="All">
                 {{ translate('All Areas') }}
               </option>
@@ -86,9 +74,7 @@
                   {{ translate(area) }}
                 </option>
               }
-
             </select>
-
           </div>
 
           <button
@@ -98,7 +84,6 @@
           >
             {{ translate('Clear Filters') }}
           </button>
-
         </div>
 
         <!-- Results Summary -->
@@ -112,13 +97,10 @@
 
         <!-- Route Cards -->
         @if (isLoading()) {
-
           <div class="empty-state">
             <h3>{{ translate('Loading routes...') }}</h3>
           </div>
-
         } @else if (errorMessage() && routes().length === 0) {
-
           <div class="empty-state">
             <h3>{{ translate(errorMessage()) }}</h3>
             <button
@@ -129,42 +111,29 @@
               {{ translate('Retry') }}
             </button>
           </div>
-
         } @else if (filteredRoutes().length > 0) {
-
           <div class="routes-grid">
-
             @for (route of filteredRoutes(); track route.id || $index) {
-
               <div class="card route-card">
-
                 <!-- Route Card Header -->
                 <div class="route-card-top">
-
                   <div class="route-number">
                     {{ route.routeNumber }}
                   </div>
 
                   @if (route.isActive && remainingSeats(route) > 0) {
-
                     <span class="status-pill">
                       {{ translate('Available') }}
                     </span>
-
                   } @else if (!route.isActive) {
-
                     <span class="status-pill status-inactive">
                       {{ translate('Inactive') }}
                     </span>
-
                   } @else {
-
                     <span class="status-pill status-full">
                       {{ translate('Full') }}
                     </span>
-
                   }
-
                 </div>
 
                 <h3 class="card-title">
@@ -178,9 +147,7 @@
 
                 <!-- Starting Point and Destination -->
                 <div class="route-destination">
-
                   <div class="location-item">
-
                     <span class="location-dot start-dot"></span>
 
                     <div>
@@ -190,13 +157,11 @@
 
                       <p>{{ translate(route.startingPoint) }}</p>
                     </div>
-
                   </div>
 
                   <div class="location-line"></div>
 
                   <div class="location-item">
-
                     <span class="location-dot end-dot"></span>
 
                     <div>
@@ -206,61 +171,49 @@
 
                       <p>{{ translate(route.destination) }}</p>
                     </div>
-
                   </div>
-
                 </div>
 
                 <!-- General Pickup and Drop-off Times -->
                 <div class="time-grid">
-
                   <div class="time-box">
-
                     <p class="mini-title">
                       {{ translate('Morning Pickup') }}
                     </p>
 
                     <strong>{{ route.pickupTime }}</strong>
-
                   </div>
 
                   <div class="time-box">
-
                     <p class="mini-title">
                       {{ translate('Afternoon Drop-off') }}
                     </p>
 
                     <strong>{{ route.dropoffTime }}</strong>
-
                   </div>
-
                 </div>
 
                 <!-- Stops Preview -->
                 <div class="stops-preview">
-
                   <h4>{{ translate('Stops') }}</h4>
 
                   @if (route.stops.length > 0) {
                     <ol class="stops-list">
-
                       @for (stop of route.stops; track $index) {
                         <li>{{ translate(stop.name) }}</li>
                       }
-
                     </ol>
                   } @else {
                     <p class="route-area">
                       {{ translate('Click View Route Details to load stop schedules.') }}
                     </p>
                   }
-
                 </div>
 
                 <!-- Expand / Collapse Button -->
                 <button
                   type="button"
-                  class="btn btn-primary details-btn"
+                  class="btn btn-secondary details-btn"
                   (click)="toggleDetails(route.id)"
                   [attr.aria-expanded]="selectedRouteId() === route.id"
                 >
@@ -275,54 +228,39 @@
 
                 <!-- Expanded Route Details -->
                 @if (selectedRouteId() === route.id) {
-
                   <div class="route-details">
-
                     <h4>
                       {{ translate('Complete Route Details') }}
                     </h4>
 
                     <div class="details-information">
-
                       <p>
-                        <strong>
-                          {{ translate('Route Number:') }}
-                        </strong>
+                        <strong>{{ translate('Route Number:') }}</strong>
                         {{ route.routeNumber }}
                       </p>
 
                       <p>
-                        <strong>
-                          {{ translate('Route Name:') }}
-                        </strong>
+                        <strong>{{ translate('Route Name:') }}</strong>
                         {{ translate(route.routeName) }}
                       </p>
 
                       <p>
-                        <strong>
-                          {{ translate('Service Area:') }}
-                        </strong>
+                        <strong>{{ translate('Service Area:') }}</strong>
                         {{ translate(route.serviceArea) }}
                       </p>
 
                       <p>
-                        <strong>
-                          {{ translate('Starting Point:') }}
-                        </strong>
+                        <strong>{{ translate('Starting Point:') }}</strong>
                         {{ translate(route.startingPoint) }}
                       </p>
 
                       <p>
-                        <strong>
-                          {{ translate('Destination:') }}
-                        </strong>
+                        <strong>{{ translate('Destination:') }}</strong>
                         {{ translate(route.destination) }}
                       </p>
 
                       <p>
-                        <strong>
-                          {{ translate('Route Status:') }}
-                        </strong>
+                        <strong>{{ translate('Route Status:') }}</strong>
 
                         @if (route.isActive) {
                           <span class="active-text">
@@ -333,9 +271,7 @@
                             {{ translate('Inactive') }}
                           </span>
                         }
-
                       </p>
-
                     </div>
 
                     <!-- Individual Stop Schedules -->
@@ -349,9 +285,7 @@
                       </p>
                     } @else if (route.stops.length > 0) {
                       <div class="schedule-table-wrapper">
-
                         <table class="schedule-table">
-
                           <thead>
                             <tr>
                               <th>{{ translate('Stop') }}</th>
@@ -361,21 +295,15 @@
                           </thead>
 
                           <tbody>
-
                             @for (stop of route.stops; track $index) {
-
                               <tr>
                                 <td>{{ translate(stop.name) }}</td>
                                 <td>{{ stop.pickupTime }}</td>
                                 <td>{{ stop.dropoffTime }}</td>
                               </tr>
-
                             }
-
                           </tbody>
-
                         </table>
-
                       </div>
                     } @else {
                       <p class="route-area">
@@ -389,9 +317,7 @@
                     </h5>
 
                     <div class="assignment-grid">
-
                       <div class="assignment-box">
-
                         <span class="detail-label">
                           {{ translate('Assigned Bus') }}
                         </span>
@@ -399,11 +325,9 @@
                         <strong>
                           {{ route.assignedBus || translate('Not assigned yet') }}
                         </strong>
-
                       </div>
 
                       <div class="assignment-box">
-
                         <span class="detail-label">
                           {{ translate('Assigned Driver') }}
                         </span>
@@ -411,9 +335,7 @@
                         <strong>
                           {{ route.assignedDriver || translate('Not assigned yet') }}
                         </strong>
-
                       </div>
-
                     </div>
 
                     <!-- Capacity Information -->
@@ -422,9 +344,7 @@
                     </h5>
 
                     <div class="capacity-box">
-
                       <div class="capacity-numbers">
-
                         <div>
                           <span class="detail-label">
                             {{ translate('Total Capacity') }}
@@ -457,7 +377,6 @@
                             {{ remainingSeats(route) }}
                           </strong>
                         </div>
-
                       </div>
 
                       <div
@@ -467,7 +386,6 @@
                         [attr.aria-valuemin]="0"
                         [attr.aria-valuemax]="route.capacity"
                       >
-
                         <div
                           class="capacity-progress-fill"
                           [style.width.%]="
@@ -476,58 +394,40 @@
                               : 0
                           "
                         ></div>
-
                       </div>
-
                     </div>
 
                     <!-- Transportation Request -->
                     <div class="details-subscribe">
-
                       @if (canRequestTransportation(route)) {
-
                         <a
                           routerLink="/subscription"
                           class="btn btn-primary"
                         >
                           {{ translate('Request Transportation') }}
                         </a>
-
                       } @else {
-
                         <button
                           type="button"
                           class="btn btn-disabled"
                           disabled
                         >
-
                           @if (!route.isActive) {
                             {{ translate('Route Currently Inactive') }}
                           } @else {
                             {{ translate('No Seats Available') }}
                           }
-
                         </button>
-
                       }
-
                     </div>
-
                   </div>
-
                 }
-
               </div>
-
             }
-
           </div>
-
         } @else {
-
           <!-- No Results -->
           <div class="empty-state">
-
             <h3>{{ translate('No Routes Found') }}</h3>
 
             <p>
@@ -541,52 +441,41 @@
             >
               {{ translate('Show All Routes') }}
             </button>
-
           </div>
-
         }
-
       </div>
     </section>
 
     <!-- Call to Action -->
     <section class="cta-section">
-
       <div class="cta-container">
+        <div class="cta-copy">
+          <h2 class="cta-title">
+            {{ translate('Need School Transportation?') }}
+          </h2>
 
-        <h2 class="cta-title">
-          {{ translate('Need School Transportation?') }}
-        </h2>
-
-        <p class="cta-description">
-          {{ translate('Explore our transportation services and request a subscription.') }}
-        </p>
+          <p class="cta-description">
+            {{ translate('Explore our transportation services and request a subscription.') }}
+          </p>
+        </div>
 
         <div class="cta-actions">
-
-          <a routerLink="/transport" class="btn btn-primary btn-lg">
-            {{ translate('View Services') }}
-          </a>
-
           <a routerLink="/subscription" class="btn btn-primary btn-lg">
             {{ translate('Request Subscription') }}
           </a>
 
+          <a routerLink="/transport" class="btn btn-outline-white btn-lg">
+            {{ translate('View Services') }}
+          </a>
         </div>
-
       </div>
-
     </section>
-
   </main>
 
   <!-- Footer -->
   <footer class="footer">
-
     <div class="footer-container">
-
       <div class="footer-brand">
-
         <span class="footer-title">
           {{ translate('Basi School Transportation') }}
         </span>
@@ -594,19 +483,13 @@
         <p class="footer-desc">
           {{ translate('Safe and reliable school transportation.') }}
         </p>
-
       </div>
 
       <div class="footer-bottom">
-
         <p>
           {{ translate('© 2026 Basi School Transportation. All rights reserved.') }}
         </p>
-
       </div>
-
     </div>
-
   </footer>
-
 </div>

@@ -1,16 +1,10 @@
-
 <div class="page-container">
   <app-header />
 
   <main class="transportation-main">
     <section class="section">
       <div class="section-container">
-
         <div class="page-heading">
-          <span class="section-badge">
-            {{ prefs.lang() === 'ar' ? 'خدمات النقل' : 'Transportation' }}
-          </span>
-
           <h1 class="section-title">
             {{ prefs.lang() === 'ar' ? 'تفاصيل النقل الخاصة بي' : 'My Transportation Details' }}
           </h1>
@@ -39,49 +33,38 @@
             </a>
           </div>
         } @else {
-
-          <div class="summary-grid">
-
-            <div class="summary-card">
-              <span class="summary-icon">🚌</span>
-              <div>
-                <p>
-                  {{ prefs.lang() === 'ar' ? 'إجمالي الاشتراكات' : 'Total Subscriptions' }}
-                </p>
-                <h2>{{ totalSubscriptions() }}</h2>
-              </div>
+          <!-- Summary Strip (clean hairline cells, no icon boxes) -->
+          <div class="summary-strip">
+            <div class="summary-strip-cell">
+              <span class="summary-strip-label">
+                {{ prefs.lang() === 'ar' ? 'إجمالي الاشتراكات' : 'Total Subscriptions' }}
+              </span>
+              <strong class="summary-strip-value">{{ totalSubscriptions() }}</strong>
             </div>
 
-            <div class="summary-card">
-              <span class="summary-icon">✓</span>
-              <div>
-                <p>
-                  {{ prefs.lang() === 'ar' ? 'الاشتراكات المعتمدة' : 'Approved Subscriptions' }}
-                </p>
-                <h2>{{ activeSubscriptions() }}</h2>
-              </div>
+            <div class="summary-strip-cell">
+              <span class="summary-strip-label">
+                {{ prefs.lang() === 'ar' ? 'الاشتراكات المعتمدة' : 'Approved Subscriptions' }}
+              </span>
+              <strong class="summary-strip-value">{{ activeSubscriptions() }}</strong>
             </div>
 
-            <div class="summary-card">
-              <span class="summary-icon">◷</span>
-              <div>
-                <p>
-                  {{ prefs.lang() === 'ar' ? 'الاشتراكات المعلقة' : 'Pending Subscriptions' }}
-                </p>
-                <h2>{{ pendingSubscriptions() }}</h2>
-              </div>
+            <div class="summary-strip-cell">
+              <span class="summary-strip-label">
+                {{ prefs.lang() === 'ar' ? 'الاشتراكات المعلقة' : 'Pending Subscriptions' }}
+              </span>
+              <strong class="summary-strip-value">{{ pendingSubscriptions() }}</strong>
             </div>
-
           </div>
 
           @if (successMessage()) {
-            <div class="alert success-alert">
+            <div class="alert alert-success">
               {{ successMessage() }}
             </div>
           }
 
           @if (errorMessage()) {
-            <div class="alert error-alert">
+            <div class="alert alert-error">
               {{ errorMessage() }}
             </div>
           }
@@ -92,14 +75,12 @@
             </h2>
 
             <a routerLink="/subscription" class="btn btn-primary">
-              + {{ prefs.lang() === 'ar' ? 'اشتراك جديد' : 'New Subscription' }}
+              {{ prefs.lang() === 'ar' ? 'اشتراك جديد' : 'New Subscription' }}
             </a>
           </div>
 
           @if (subscriptions().length === 0) {
             <div class="card empty-card">
-              <div class="empty-icon">🚌</div>
-
               <h2>
                 {{ prefs.lang() === 'ar' ? 'لا توجد اشتراكات حتى الآن' : 'No Subscriptions Yet' }}
               </h2>
@@ -115,12 +96,9 @@
               </a>
             </div>
           } @else {
-
             <div class="subscription-list">
-
               @for (sub of subscriptions(); track sub.subscriptionId) {
                 <article class="subscription-card card">
-
                   <div class="subscription-top">
                     <div>
                       <span class="reference-label">
@@ -144,15 +122,11 @@
                   </div>
 
                   <div class="student-heading">
-                    <span class="student-avatar">👨‍🎓</span>
-                    <div>
-                      <h3>{{ sub.studentName }}</h3>
-                      <p>{{ sub.studentGrade }}</p>
-                    </div>
+                    <h3>{{ sub.studentName }}</h3>
+                    <p>{{ sub.studentGrade }}</p>
                   </div>
 
                   <div class="subscription-info-grid">
-
                     <div class="info-item">
                       <span>
                         {{ prefs.lang() === 'ar' ? 'المسار' : 'Route' }}
@@ -209,7 +183,6 @@
                       </span>
                       <strong><bdi>{{ prefs.formatDate(sub.endDate) }}</bdi></strong>
                     </div>
-
                   </div>
 
                   @if (hasAmbiguousOneWaySchedule(sub)) {
@@ -238,10 +211,8 @@
                       </button>
                     </div>
                   </div>
-
                 </article>
               }
-
             </div>
           }
 
@@ -258,7 +229,7 @@
                     {{ prefs.lang() === 'ar' ? 'تفاصيل الاشتراك' : 'Subscription Details' }}
                   </h2>
 
-                  <button type="button" class="close-button" (click)="closeDetails()">
+                  <button type="button" class="close-button" (click)="closeDetails()" aria-label="Close">
                     ×
                   </button>
                 </div>
@@ -292,7 +263,6 @@
           @if (requestPanelSubscription(); as sub) {
             <div class="modal-overlay">
               <div class="details-modal card" role="dialog" aria-modal="true">
-
                 <div class="modal-header">
                   <h2>
                     {{ requestType() === 'Cancellation'
@@ -300,7 +270,7 @@
                       : (prefs.lang() === 'ar' ? 'طلب تعديل الاشتراك' : 'Modification Request') }}
                   </h2>
 
-                  <button type="button" class="close-button" (click)="closeRequest()">×</button>
+                  <button type="button" class="close-button" (click)="closeRequest()" aria-label="Close">×</button>
                 </div>
 
                 <p class="request-reference">
@@ -322,7 +292,7 @@
                 ></textarea>
 
                 @if (errorMessage()) {
-                  <div class="alert error-alert">{{ errorMessage() }}</div>
+                  <div class="alert alert-error">{{ errorMessage() }}</div>
                 }
 
                 <div class="modal-actions">
@@ -334,13 +304,10 @@
                     {{ prefs.lang() === 'ar' ? 'إرسال الطلب' : 'Submit Request' }}
                   </button>
                 </div>
-
               </div>
             </div>
           }
-
         }
-
       </div>
     </section>
   </main>

@@ -1,167 +1,176 @@
-<div class="registration-layout">
+<div class="auth-layout">
   <app-header [variant]="'minimal'" />
 
-  <main class="registration-main">
-    <div class="registration-card card">
-      <div class="card-header">
-        <h1 class="card-title">{{ t().regTitle }}</h1>
-        <p class="card-description">
-          {{ t().regSubtitle }}
-        </p>
+  <main class="auth-main">
+    <div class="auth-split">
+      <div class="auth-aside">
+        <h2>{{ t().regTitle }}</h2>
+        <p>{{ t().regSubtitle }}</p>
+        <ul class="auth-aside-list">
+          <li>{{ t().studentRegSubtitle }}</li>
+          <li>{{ t().subPageSubtitle }}</li>
+          <li>{{ t().officeLocationVal }}</li>
+        </ul>
       </div>
 
-      @if (errorMessage()) {
-        <div class="alert alert-error" role="alert">
-          {{ errorMessage() }}
-        </div>
-      }
-
-      @if (successMessage()) {
-        <div class="alert alert-success" role="status">
-          {{ successMessage() }}
-        </div>
-      }
-
-      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="form-container">
-        <!-- Full Name -->
-        <div class="form-group">
-          <label for="fullName" class="form-label">{{ t().fullNameLabel }}</label>
-          <input
-            id="fullName"
-            type="text"
-            formControlName="fullName"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('fullName')"
-            [placeholder]="t().fullNamePlaceholder"
-            autocomplete="name"
-          />
-          @if (isFieldInvalid('fullName')) {
-            <p class="field-error">{{ t().fullNameError }}</p>
-          }
+      <div class="auth-panel">
+        <div class="card-header">
+          <h1 class="card-title">{{ t().navRegister }}</h1>
         </div>
 
-        <!-- Email -->
-        <div class="form-group">
-          <label for="email" class="form-label">{{ t().emailLabel }}</label>
-          <input
-            id="email"
-            type="email"
-            formControlName="email"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('email')"
-            [placeholder]="t().emailPlaceholder"
-            autocomplete="email"
-          />
-          @if (isFieldInvalid('email')) {
-            <p class="field-error">{{ t().emailError }}</p>
-          }
-        </div>
+        @if (errorMessage()) {
+          <div class="alert alert-error" role="alert">
+            {{ errorMessage() }}
+          </div>
+        }
 
-        <!-- Phone Number -->
-        <div class="form-group">
-          <label for="phone" class="form-label">{{ t().phoneLabel }}</label>
-          <input
-            id="phone"
-            type="tel"
-            formControlName="phone"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('phone')"
-            [placeholder]="t().phonePlaceholder"
-            autocomplete="tel"
-          />
-          @if (isFieldInvalid('phone')) {
-            <p class="field-error">{{ t().phoneError }}</p>
-          }
-        </div>
+        @if (successMessage()) {
+          <div class="alert alert-success" role="status">
+            {{ successMessage() }}
+          </div>
+        }
 
-        <!-- Address -->
-        <div class="form-group">
-          <label for="address" class="form-label">{{ t().addressLabel }}</label>
-          <input
-            id="address"
-            type="text"
-            formControlName="address"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('address')"
-            [placeholder]="t().addressPlaceholder"
-            autocomplete="street-address"
-          />
-          @if (isFieldInvalid('address')) {
-            <p class="field-error">{{ t().addressError }}</p>
-          }
-        </div>
-
-        <!-- Password -->
-        <div class="form-group">
-          <label for="password" class="form-label">{{ t().passwordLabel }}</label>
-          <input
-            id="password"
-            type="password"
-            formControlName="password"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('password')"
-            [placeholder]="t().passwordPlaceholder"
-            autocomplete="new-password"
-          />
-          @if (isFieldInvalid('password')) {
-            <p class="field-error">{{ t().passwordError }}</p>
-          }
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="form-group">
-          <label for="confirmPassword" class="form-label">{{ t().confirmPasswordLabel }}</label>
-          <input
-            id="confirmPassword"
-            type="password"
-            formControlName="confirmPassword"
-            class="form-input"
-            [class.input-error]="isFieldInvalid('confirmPassword') || isPasswordMismatch()"
-            [placeholder]="t().confirmPasswordPlaceholder"
-            autocomplete="new-password"
-          />
-          @if (isFieldInvalid('confirmPassword')) {
-            <p class="field-error">{{ t().confirmPasswordRequiredError }}</p>
-          } @else if (isPasswordMismatch()) {
-            <p class="field-error">{{ t().passwordMismatchError }}</p>
-          }
-        </div>
-
-        <!-- Children Transportation Management -->
-        <div class="transport-management-box">
-          <label class="checkbox-container">
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate class="form-container">
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">{{ t().fullNameLabel }}</label>
             <input
-              type="checkbox"
-              formControlName="canManageChildrenTransport"
-              class="form-checkbox"
+              id="fullName"
+              type="text"
+              formControlName="fullName"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('fullName')"
+              [placeholder]="t().fullNamePlaceholder"
+              autocomplete="name"
             />
-            <span class="checkbox-label">
-              {{ t().canManageTransportLabel }}
-            </span>
-          </label>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="form-actions">
-          <button
-            type="submit"
-            class="btn btn-primary full-width btn-lg"
-            [disabled]="isSubmitting()"
-          >
-            @if (isSubmitting()) {
-              <span>{{ t().submittingBtn }}</span>
-            } @else {
-              <span>{{ t().submitBtn }}</span>
+            @if (isFieldInvalid('fullName')) {
+              <p class="field-error">{{ t().fullNameError }}</p>
             }
-          </button>
-        </div>
-      </form>
+          </div>
 
-      <div class="card-footer">
-        <p class="login-prompt">
-          {{ t().loginPrompt }}
-          <a routerLink="/login" class="login-link">{{ t().loginLinkText }}</a>
-        </p>
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email" class="form-label">{{ t().emailLabel }}</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('email')"
+              [placeholder]="t().emailPlaceholder"
+              autocomplete="email"
+            />
+            @if (isFieldInvalid('email')) {
+              <p class="field-error">{{ t().emailError }}</p>
+            }
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group">
+            <label for="phone" class="form-label">{{ t().phoneLabel }}</label>
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('phone')"
+              [placeholder]="t().phonePlaceholder"
+              autocomplete="tel"
+            />
+            @if (isFieldInvalid('phone')) {
+              <p class="field-error">{{ t().phoneError }}</p>
+            }
+          </div>
+
+          <!-- Address -->
+          <div class="form-group">
+            <label for="address" class="form-label">{{ t().addressLabel }}</label>
+            <input
+              id="address"
+              type="text"
+              formControlName="address"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('address')"
+              [placeholder]="t().addressPlaceholder"
+              autocomplete="street-address"
+            />
+            @if (isFieldInvalid('address')) {
+              <p class="field-error">{{ t().addressError }}</p>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password" class="form-label">{{ t().passwordLabel }}</label>
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('password')"
+              [placeholder]="t().passwordPlaceholder"
+              autocomplete="new-password"
+            />
+            @if (isFieldInvalid('password')) {
+              <p class="field-error">{{ t().passwordError }}</p>
+            }
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">{{ t().confirmPasswordLabel }}</label>
+            <input
+              id="confirmPassword"
+              type="password"
+              formControlName="confirmPassword"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('confirmPassword') || isPasswordMismatch()"
+              [placeholder]="t().confirmPasswordPlaceholder"
+              autocomplete="new-password"
+            />
+            @if (isFieldInvalid('confirmPassword')) {
+              <p class="field-error">{{ t().confirmPasswordRequiredError }}</p>
+            } @else if (isPasswordMismatch()) {
+              <p class="field-error">{{ t().passwordMismatchError }}</p>
+            }
+          </div>
+
+          <!-- Children Transportation Management -->
+          <div class="transport-management-box">
+            <label class="checkbox-container">
+              <input
+                type="checkbox"
+                formControlName="canManageChildrenTransport"
+                class="form-checkbox"
+              />
+              <span class="checkbox-label">
+                {{ t().canManageTransportLabel }}
+              </span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn btn-primary full-width btn-lg"
+              [disabled]="isSubmitting()"
+            >
+              @if (isSubmitting()) {
+                <span>{{ t().submittingBtn }}</span>
+              } @else {
+                <span>{{ t().submitBtn }}</span>
+              }
+            </button>
+          </div>
+        </form>
+
+        <div class="card-footer">
+          <p class="login-prompt">
+            {{ t().loginPrompt }}
+            <a routerLink="/login" class="login-link">{{ t().loginLinkText }}</a>
+          </p>
+        </div>
       </div>
     </div>
   </main>

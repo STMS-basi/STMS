@@ -158,6 +158,8 @@ describe('TransportationSubscription', () => {
       className: '3A',
     }).subscribe();
 
+    httpTesting.expectOne('/api/students').flush({ studentId: 10 }, { status: 201, statusText: 'Created' });
+
     const student = studentService.students()[0];
 
     component['subForm'].setValue({
@@ -279,6 +281,8 @@ describe('TransportationSubscription', () => {
       grade: 'Grade 5',
       className: '5B',
     }).subscribe();
+
+    httpTesting.expectOne('/api/students').flush({ studentId: 11 }, { status: 201, statusText: 'Created' });
 
     const fixture = TestBed.createComponent(TransportationSubscription);
     fixture.detectChanges();
@@ -684,6 +688,29 @@ describe('TransportationSubscription', () => {
     expect(component.selectedStop()?.stopId).toBe(202);
     expect(component.isSubmitDisabled()).toBe(false);
 
+    httpTesting.verify();
+  });
+
+  it('should show an expired session error if GET /api/students returns 401', () => {
+    authService.setSession({
+      token: 'expired.jwt',
+      role: 'Parent',
+      fullName: 'Test Parent',
+      email: 'expired@example.com',
+    });
+
+    const fixture = TestBed.createComponent(TransportationSubscription);
+    fixture.detectChanges();
+
+    httpTesting.expectOne('/api/subscriptions/registration-info').flush({ registrationOpen: true });
+    httpTesting.expectOne('/api/routes').flush([]);
+    httpTesting.expectOne('/api/students').flush(
+      { message: 'Unauthorized' },
+      { status: 401, statusText: 'Unauthorized' }
+    );
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance['errorMessage']()).toContain('session has expired');
     httpTesting.verify();
   });
 });

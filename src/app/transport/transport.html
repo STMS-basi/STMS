@@ -1,13 +1,9 @@
-
 <div class="page-container">
-
   <app-header />
 
   <main>
     <section class="hero-section" aria-labelledby="transport-title">
       <div class="hero-container">
-        <span class="tag">{{ translate('Transportation Services') }}</span>
-
         <h1 id="transport-title" class="hero-title">
           {{ translate('Choose the Transportation Plan That Fits Your Child') }}
         </h1>
@@ -17,11 +13,11 @@
         </p>
 
         <div class="hero-actions">
-          <a routerLink="/routes" class="btn btn-primary btn-lg">
-            {{ translate('View Routes & Stops') }}
-          </a>
-          <a routerLink="/subscription" class="btn btn-secondary btn-lg">
+          <a routerLink="/subscription" class="btn btn-primary btn-lg">
             {{ translate('Request Subscription') }}
+          </a>
+          <a routerLink="/routes" class="btn btn-outline btn-lg">
+            {{ translate('View Routes & Stops') }}
           </a>
         </div>
       </div>
@@ -31,8 +27,6 @@
     <section id="services" class="section services-section" aria-labelledby="services-title">
       <div class="section-container">
         <div class="section-header">
-          <span class="section-badge">{{ translate('Available Services') }}</span>
-
           <h2 id="services-title" class="section-title">
             {{ translate('Our Transportation Options') }}
           </h2>
@@ -42,54 +36,54 @@
           </p>
         </div>
 
-        <div class="cards-grid">
+        <div class="plans-grid">
           @for (service of services(); track service.title) {
-            <article class="card service-card">
-              <div class="service-icon-wrapper">
-                <img
-                  [ngSrc]="service.iconSrc"
-                  [width]="service.width"
-                  [height]="service.height"
-                  [alt]="translate(service.iconAlt)"
-                  class="service-icon-img"
-                />
+            <article class="card plan-panel">
+              <div class="plan-header">
+                <div class="service-icon-wrapper">
+                  <img
+                    [ngSrc]="service.iconSrc"
+                    [width]="service.width"
+                    [height]="service.height"
+                    [alt]="translate(service.iconAlt)"
+                    class="service-icon-img"
+                  />
+                </div>
+                <div class="fee-summary">
+                  <span class="fee-amount">{{ service.fee }}</span>
+                  <span class="fee-unit">{{ translate(service.feeUnit) }}</span>
+                </div>
               </div>
 
               <h3 class="card-title">{{ translate(service.title) }}</h3>
-
               <p class="card-text">{{ translate(service.description) }}</p>
 
-              <div class="fee-box">
-                <span class="fee-amount">{{ service.fee }}</span>
-                <span class="fee-unit">{{ translate(service.feeUnit) }}</span>
+              <div class="plan-meta">
+                <h4 class="meta-heading">{{ translate('Service Areas') }}</h4>
+                <div class="area-list">
+                  @for (area of service.serviceAreas; track area) {
+                    <span class="area-chip">{{ translate(area) }}</span>
+                  }
+                </div>
               </div>
 
-              <h4 class="mini-title">{{ translate('Service Areas') }}</h4>
-
-              <div class="pill-row">
-                @for (area of service.serviceAreas; track area) {
-                  <span class="category-pill">{{ translate(area) }}</span>
-                }
+              <div class="plan-meta">
+                <h4 class="meta-heading">{{ translate('Subscription Conditions') }}</h4>
+                <ul class="points-list">
+                  @for (condition of service.conditions; track condition) {
+                    <li class="point-item">
+                      <span>{{ translate(condition) }}</span>
+                    </li>
+                  }
+                </ul>
               </div>
-
-              <h4 class="mini-title">{{ translate('Subscription Conditions') }}</h4>
-
-              <ul class="points-list">
-                @for (condition of service.conditions; track condition) {
-                  <li class="point-item">
-                    <span class="point-bullet" aria-hidden="true">✓</span>
-                    <span>{{ translate(condition) }}</span>
-                  </li>
-                }
-              </ul>
 
               <div class="card-actions">
-                <a routerLink="/routes" class="btn btn-outline">
-                  {{ translate('View Routes') }}
-                </a>
-
                 <a routerLink="/subscription" class="btn btn-primary">
                   {{ translate('Request Subscription') }}
+                </a>
+                <a routerLink="/routes" class="btn btn-outline">
+                  {{ translate('View Routes') }}
                 </a>
               </div>
             </article>
@@ -98,12 +92,10 @@
       </div>
     </section>
 
-    <!-- Subscription Conditions -->
+    <!-- Subscription Conditions (Open 2-column rules grid, no boxy cards) -->
     <section id="conditions" class="section info-section" aria-labelledby="conditions-title">
       <div class="section-container">
         <div class="section-header">
-          <span class="section-badge">{{ translate('Good to Know') }}</span>
-
           <h2 id="conditions-title" class="section-title">
             {{ translate('Subscription Conditions') }}
           </h2>
@@ -113,11 +105,11 @@
           </p>
         </div>
 
-        <div class="info-grid">
+        <div class="rules-grid">
           @for (item of generalConditions(); track item.title) {
-            <article class="card info-card">
-              <h3 class="card-title">{{ translate(item.title) }}</h3>
-              <p class="card-text">{{ translate(item.text) }}</p>
+            <article class="rule-item">
+              <h3 class="rule-title">{{ translate(item.title) }}</h3>
+              <p class="rule-text">{{ translate(item.text) }}</p>
             </article>
           }
         </div>
@@ -127,22 +119,24 @@
     <!-- Call to Action -->
     <section class="cta-section" aria-labelledby="cta-title">
       <div class="cta-container">
-        <h2 id="cta-title" class="cta-title">
-          {{ translate('Ready to Subscribe?') }}
-        </h2>
+        <div class="cta-copy">
+          <h2 id="cta-title" class="cta-title">
+            {{ translate('Ready to Subscribe?') }}
+          </h2>
 
-        <p class="cta-description">
-          {{ translate('Log in to pick your student, route, and pickup stop, or register a parent account first.') }}
-        </p>
+          <p class="cta-description">
+            {{ translate('Log in to pick your student, route, and pickup stop, or register a parent account first.') }}
+          </p>
+        </div>
 
         <div class="cta-actions">
-          <button type="button" class="btn btn-dark btn-lg">
+          <a routerLink="/register" class="btn btn-primary btn-lg">
             {{ translate('Register') }}
-          </button>
+          </a>
 
-          <button type="button" class="btn btn-outline-white btn-lg">
+          <a routerLink="/login" class="btn btn-outline-white btn-lg">
             {{ translate('Parent Log In') }}
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -167,6 +161,4 @@
       </div>
     </div>
   </footer>
-
 </div>
-```
